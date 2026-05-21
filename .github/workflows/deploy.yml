@@ -1,0 +1,180 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        default: production
+        type: choice
+        options:
+          - staging
+          - production
+      run_smoke:
+        description: Run super-admin smoke checks after deploy
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build API
+        run: npm run build --workspace=api
+
+      - name: Run API E2E
+        env:
+          NODE_ENV: test
+          DISABLE_BULLMQ: "true"
+        run: npm run test:e2e --workspace=api -- --runInBand
+
+      - name: Build Web
+        run: npm run build --workspace=web
+
+  deploy-staging:
+    if: github.event_name == 'push' || inputs.target == 'staging'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Trigger staging deploy
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.STAGING_DEPLOY_HOOK_URL }}
+          DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
+          DEPLOY_ENVIRONMENT: staging
+          DEPLOY_ACTION: deploy
+        run: node scripts/deploy-hook.mjs
+
+      - name: Staging healthcheck
+        env:
+          API_BASE_URL: ${{ secrets.STAGING_API_BASE_URL }}
+          WEB_BASE_URL: ${{ secrets.STAGING_WEB_BASE_URL }}
+          CHECK_RETRIES: 12
+          CHECK_DELAY_MS: 10000
+          ALLOW_DEGRADED: "true"
+        run: node scripts/post-deploy-healthcheck.mjs
+
+      - name: Staging smoke
+        env:
+          API_BASE_URL: ${{ secrets.STAGING_API_BASE_URL }}
+          SUPERADMIN_EMAIL: ${{ secrets.STAGING_SUPERADMIN_EMAIL }}
+          SUPERADMIN_PASSWORD: ${{ secrets.STAGING_SUPERADMIN_PASSWORD }}
+          SMOKE_TRIGGER_BACKUP: "false"
+          RUN_SMOKE: ${{ github.event_name == 'push' || inputs.run_smoke }}
+        run: |
+          if [ "$RUN_SMOKE" != "true" ]; then
+            echo "Smoke disabled for this run."
+            exit 0
+          fi
+          if [ -z "$SUPERADMIN_EMAIL" ] || [ -z "$SUPERADMIN_PASSWORD" ]; then
+            echo "Smoke credentials missing. Skipping."
+            exit 0
+          fi
+          npm run smoke:superadmin
+
+  deploy-production:
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Trigger production deploy
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.PRODUCTION_DEPLOY_HOOK_URL }}
+          DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
+          DEPLOY_ENVIRONMENT: production
+          DEPLOY_ACTION: deploy
+        run: node scripts/deploy-hook.mjs
+
+      - name: Canary healthcheck 10%
+        env:
+          API_BASE_URL: ${{ secrets.PRODUCTION_API_BASE_URL }}
+          WEB_BASE_URL: ${{ secrets.PRODUCTION_WEB_BASE_URL }}
+          CHECK_RETRIES: 6
+          CHECK_DELAY_MS: 10000
+          ALLOW_DEGRADED: "false"
+        run: node scripts/post-deploy-healthcheck.mjs
+
+      - name: Canary healthcheck 50%
+        env:
+          API_BASE_URL: ${{ secrets.PRODUCTION_API_BASE_URL }}
+          WEB_BASE_URL: ${{ secrets.PRODUCTION_WEB_BASE_URL }}
+          CHECK_RETRIES: 6
+          CHECK_DELAY_MS: 15000
+          ALLOW_DEGRADED: "false"
+        run: node scripts/post-deploy-healthcheck.mjs
+
+      - name: Production smoke
+        env:
+          API_BASE_URL: ${{ secrets.PRODUCTION_API_BASE_URL }}
+          SUPERADMIN_EMAIL: ${{ secrets.PRODUCTION_SUPERADMIN_EMAIL }}
+          SUPERADMIN_PASSWORD: ${{ secrets.PRODUCTION_SUPERADMIN_PASSWORD }}
+          SMOKE_TRIGGER_BACKUP: "false"
+          RUN_SMOKE: ${{ inputs.run_smoke }}
+        run: |
+          if [ "$RUN_SMOKE" != "true" ]; then
+            echo "Smoke disabled for this run."
+            exit 0
+          fi
+          if [ -z "$SUPERADMIN_EMAIL" ] || [ -z "$SUPERADMIN_PASSWORD" ]; then
+            echo "Smoke credentials missing. Skipping."
+            exit 0
+          fi
+          npm run smoke:superadmin
+
+      - name: Rollback production on failure
+        if: ${{ failure() }}
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.PRODUCTION_ROLLBACK_HOOK_URL }}
+          DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
+          DEPLOY_ENVIRONMENT: production
+          DEPLOY_ACTION: rollback
+        run: node scripts/deploy-hook.mjs

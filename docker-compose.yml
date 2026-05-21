@@ -1,0 +1,53 @@
+﻿version: "3.8"
+
+services:
+  # Redis (BullMQ + cache)
+  redis:
+    image: redis:7-alpine
+    container_name: linguamanager_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # API - NestJS backend
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: linguamanager_api
+    ports:
+      - "3100:3100"
+    environment:
+      - NODE_ENV=production
+      - PORT=3100
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRATION=${JWT_EXPIRATION:-7d}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - PAYMENT_WEBHOOK_SECRET=${PAYMENT_WEBHOOK_SECRET:-}
+      - BILLING_WEBHOOK_SECRET_MTN=${BILLING_WEBHOOK_SECRET_MTN:-}
+      - BILLING_WEBHOOK_SECRET_ORANGE=${BILLING_WEBHOOK_SECRET_ORANGE:-}
+      - STORAGE_PATH=${STORAGE_PATH:-/app/backups}
+      - DISABLE_BULLMQ=${DISABLE_BULLMQ:-false}
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # Web - Next.js frontend
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://api:3100}
+    container_name: linguamanager_web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://api:3100}
+    depends_on:
+      - api
+    restart: unless-stopped

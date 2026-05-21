@@ -1,0 +1,32 @@
+{
+  "name": "Lingua manager",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "setup:local": "powershell -ExecutionPolicy Bypass -File ./scripts/setup-local-env.ps1",
+    "db:local:start": "powershell -ExecutionPolicy Bypass -File ./scripts/start-local-db.ps1",
+    "db:local:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-local-db.ps1",
+    "start:local": "powershell -ExecutionPolicy Bypass -File ./scripts/start-local-stack.ps1",
+    "verify:local": "powershell -ExecutionPolicy Bypass -File ./scripts/verify-local-stack.ps1",
+    "smoke:local": "powershell -ExecutionPolicy Bypass -File ./scripts/run-local-superadmin-smoke.ps1",
+    "smoke:superadmin": "npm run smoke:superadmin --workspace=api",
+    "simulate:billing:webhook": "npm run simulate:billing:webhook --workspace=api"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "turbo": "^2.8.11",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "npm@11.8.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

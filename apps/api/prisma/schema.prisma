@@ -1,0 +1,794 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  SCHOOL_ADMIN
+  SECRETARY
+  READER
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  TRIAL
+  SUSPENDED
+  GRACE_PERIOD
+  DELETED
+}
+
+enum RenewalRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+  ORANGE_MONEY
+  MTN_MOMO
+}
+
+enum SupportTicketStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum SupportTicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// ─── School ───────────────────────────────────────────────────────────────────
+
+model School {
+  id                 String    @id @default(cuid())
+  name               String
+  code               String?   @unique
+  country            String    @default("Cameroun")
+  city               String?
+  address            String?
+  phone              String?
+  contactEmail       String?
+  website            String?
+  logoUrl            String?
+  primaryColor       String?
+  secondaryColor     String?
+  timezone           String    @default("Africa/Douala")
+  currency           String    @default("FCFA")
+  domain             String?   @unique
+  acquisitionChannel String?   @default("OTHER") // BOUCHE_A_OREILLE | FACEBOOK | PROSPECTION | OTHER
+  isDeleted          Boolean   @default(false)
+  deletedAt          DateTime?
+  suspendedAt        DateTime?
+  suspendedUntil     DateTime?
+  suspendedReason    String?
+  lastActivityAt     DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  // Subscription fields
+  planId             String?
+  plan               Plan?              @relation(fields: [planId], references: [id])
+  subscriptionStart  DateTime?
+  subscriptionEnd    DateTime?
+  subscriptionStatus SubscriptionStatus @default(TRIAL)
+  trialEndsAt        DateTime?
+  graceEndDate       DateTime?
+  trialResetUsed     Boolean            @default(false)
+  discountPercentage Int                @default(0)
+  discountExpiry     DateTime?
+
+  // Relations
+  users                 User[]
+  students              Student[]
+  renewalRequests       RenewalRequest[]
+  subscription          Subscription?
+  subscriptionPayments  SubscriptionPayment[]
+  subscriptionHistory   SubscriptionHistory[]
+  auditLogs             AuditLog[]
+  transactions          PaymentTransaction[]
+  documents             Document[]
+  impersonationSessions ImpersonationSession[]
+  supportTickets        SupportTicket[]
+  apiRequestMetrics     ApiRequestMetric[]
+  dailyStats            DailyStat[]
+  sessions              Session[]
+  enrollments           Enrollment[]
+  courses               Course[]
+  settings              SchoolSettings?
+
+  featureOverrides Json?
+}
+
+model SchoolSettings {
+  id                    String   @id @default(cuid())
+  schoolId              String   @unique
+  timezone              String   @default("Africa/Douala")
+  locale                String   @default("fr")
+  currency              String   @default("FCFA")
+  emailNotifications    Boolean  @default(true)
+  smsNotifications      Boolean  @default(false)
+  certificateTemplate   String?
+  attestationTemplate   String?
+  receiptTemplate       String?
+  autoReceiptGeneration Boolean  @default(true)
+  paymentMethods        Json?
+  autoArchiveEnabled    Boolean  @default(true)
+  autoArchiveDays       Int      @default(365)
+  configuration         Json?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  school                School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+// ─── PaymentTransaction ───────────────────────────────────────────────────────
+
+model PaymentTransaction {
+  id         String  @id @default(cuid())
+  schoolId   String
+  school     School  @relation(fields: [schoolId], references: [id])
+  planId     String?
+  plan       Plan?   @relation(fields: [planId], references: [id])
+  amount     Float
+  currency   String  @default("FCFA")
+  method     String // ORANGE_MONEY, MTN_MOMO, CASH, TRANSFER
+  reference  String? @unique
+  externalId String? @unique
+  status     String  @default("PENDING") // PENDING, SUCCESS, FAILED, CANCELLED
+  notes      String?
+  adminId    String?
+  admin      User?   @relation("AdminTransactions", fields: [adminId], references: [id])
+
+  // Provider details (added in S1)
+  providerStatus       String?
+  providerMessage      String?
+  webhookPayload       String?               @db.Text
+  webhookReceivedAt    DateTime?
+  processingMs         Int?
+  fees                 Float?
+  netAmount            Float?
+  subscriptionPayments SubscriptionPayment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id                 String                @id @default(cuid())
+  schoolId           String                @unique
+  school             School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  planId             String?
+  plan               Plan?                 @relation(fields: [planId], references: [id], onDelete: SetNull)
+  status             SubscriptionStatus    @default(TRIAL)
+  startDate          DateTime?
+  endDate            DateTime?
+  trialEndsAt        DateTime?
+  graceEndDate       DateTime?
+  discountPercentage Int                   @default(0)
+  discountExpiry     DateTime?
+  autoRenew          Boolean               @default(true)
+  lastPaymentAt      DateTime?
+  lastPaymentRef     String?
+  payments           SubscriptionPayment[]
+  history            SubscriptionHistory[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@index([status])
+  @@index([planId])
+  @@index([endDate])
+}
+
+model SubscriptionPayment {
+  id             String              @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription        @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  schoolId       String
+  school         School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  transactionId  String?             @unique
+  transaction    PaymentTransaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  createdById    String?
+  createdBy      User?               @relation("SubscriptionPaymentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  amount         Float
+  currency       String              @default("FCFA")
+  method         String
+  reference      String?
+  status         String              @default("PENDING")
+  dueDate        DateTime?
+  paidAt         DateTime?
+  notes          String?             @db.Text
+  invoiceUrl     String?
+  receiptUrl     String?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([subscriptionId, createdAt])
+  @@index([schoolId, createdAt])
+  @@index([status])
+  @@index([reference])
+}
+
+model SubscriptionHistory {
+  id             String              @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription        @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  schoolId       String
+  school         School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  actorId        String?
+  actor          User?               @relation("SubscriptionHistoryActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action         String
+  fromPlanId     String?
+  toPlanId       String?
+  fromStatus     SubscriptionStatus?
+  toStatus       SubscriptionStatus?
+  effectiveStart DateTime?
+  effectiveEnd   DateTime?
+  details        String?             @db.Text
+  createdAt      DateTime            @default(now())
+
+  @@index([subscriptionId, createdAt])
+  @@index([schoolId, createdAt])
+  @@index([action])
+}
+
+// ─── Plan ─────────────────────────────────────────────────────────────────────
+
+model Plan {
+  id              String               @id @default(cuid())
+  name            String               @unique
+  displayName     String?
+  description     String?
+  priceMonth      Float
+  priceYear       Float
+  durationDays    Int                  @default(30)
+  maxStudents     Int?
+  maxUsers        Int?
+  maxStorageGb    Int?
+  features        Json
+  badgeColor      String               @default("#0EA5E9")
+  isRecommended   Boolean              @default(false)
+  displayOrder    Int                  @default(1)
+  isActive        Boolean              @default(true)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  schools         School[]
+  subscriptions   Subscription[]
+  renewalRequests RenewalRequest[]
+  transactions    PaymentTransaction[]
+}
+
+// ─── RenewalRequest ───────────────────────────────────────────────────────────
+
+model RenewalRequest {
+  id              String               @id @default(cuid())
+  schoolId        String
+  school          School               @relation(fields: [schoolId], references: [id])
+  planId          String
+  plan            Plan                 @relation(fields: [planId], references: [id])
+  durationMonths  Int                  @default(1)
+  amount          Float?
+  paymentMethod   String?
+  proofUrl        String?
+  status          RenewalRequestStatus @default(PENDING)
+  notes           String?
+  rejectionReason String?
+  requestedAt     DateTime             @default(now())
+  processedAt     DateTime?
+  processedBy     String?
+}
+
+// ─── User ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  password          String?
+  firstName         String?
+  lastName          String?
+  name              String?
+  phone             String?
+  role              Role      @default(SCHOOL_ADMIN)
+  isActive          Boolean   @default(true)
+  emailVerified     Boolean   @default(false)
+  emailVerifiedAt   DateTime?
+  twoFactorEnabled  Boolean   @default(false)
+  twoFactorSecret   String?
+  invitedAt         DateTime?
+  lastLoginAt       DateTime?
+  resetToken        String?
+  resetTokenExpires DateTime?
+  loginAttempts     Int       @default(0)
+  lockUntil         DateTime?
+  schoolId          String?
+  school            School?   @relation(fields: [schoolId], references: [id])
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  notifications               Notification[]
+  loginLogs                   LoginLog[]
+  adminTransactions           PaymentTransaction[]      @relation("AdminTransactions")
+  createdSubscriptionPayments SubscriptionPayment[]     @relation("SubscriptionPaymentCreatedBy")
+  subscriptionHistoryActions  SubscriptionHistory[]     @relation("SubscriptionHistoryActor")
+  supportAttachments          SupportTicketAttachment[] @relation("SupportAttachmentUploadedBy")
+  refreshTokens               RefreshToken[]
+  superAdminSessions          ImpersonationSession[]    @relation("SuperAdminSessions")
+  impersonatedSessions        ImpersonationSession[]    @relation("ImpersonatedSessions")
+  createdSupportTickets       SupportTicket[]           @relation("SupportTicketCreatedBy")
+  assignedSupportTickets      SupportTicket[]           @relation("SupportTicketAssignedTo")
+  supportTicketReplies        SupportTicketReply[]
+  passwordResetTokens         PasswordResetToken[]
+  emailVerificationTokens     EmailVerificationToken[]
+}
+
+// ─── RefreshToken ─────────────────────────────────────────────────────────────
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ─── ImpersonationSession ─────────────────────────────────────────────────────
+
+model ImpersonationSession {
+  id           String    @id @default(cuid())
+  superAdminId String
+  superAdmin   User      @relation("SuperAdminSessions", fields: [superAdminId], references: [id])
+  schoolId     String
+  school       School    @relation(fields: [schoolId], references: [id])
+  targetUserId String
+  targetUser   User      @relation("ImpersonatedSessions", fields: [targetUserId], references: [id])
+  reason       String
+  status       String    @default("ACTIVE") // ACTIVE | EXPIRED | ENDED
+  startedAt    DateTime  @default(now())
+  endedAt      DateTime?
+  notifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([schoolId])
+  @@index([superAdminId])
+}
+
+// ─── NotificationGlobal ───────────────────────────────────────────────────────
+
+model NotificationGlobal {
+  id             String                        @id @default(cuid())
+  title          String
+  message        String                        @db.Text
+  type           String                        @default("INFO") // INFO | ANNOUNCEMENT | MAINTENANCE | PROMO | FEATURE
+  priority       String                        @default("NORMAL") // NORMAL | HIGH | URGENT
+  channels       String                        @default("IN_APP") // JSON: ["IN_APP","EMAIL","WHATSAPP"]
+  targetFilter   String?                       @db.Text // JSON: { status, roles, schoolIds }
+  recipientCount Int                           @default(0)
+  sentCount      Int                           @default(0)
+  readCount      Int                           @default(0)
+  status         String                        @default("DRAFT") // DRAFT | SCHEDULED | SENDING | SENT | FAILED
+  sendAt         DateTime?
+  sentAt         DateTime?
+  createdBy      String
+  createdAt      DateTime                      @default(now())
+  updatedAt      DateTime                      @updatedAt
+  recipients     NotificationGlobalRecipient[]
+}
+
+// ─── NotificationGlobalRecipient ─────────────────────────────────────────────
+
+model NotificationGlobalRecipient {
+  id             String             @id @default(cuid())
+  notificationId String
+  notification   NotificationGlobal @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  userId         String
+  sentAt         DateTime?
+  readAt         DateTime?
+  status         String             @default("PENDING") // PENDING | SENT | READ | FAILED
+
+  @@unique([notificationId, userId])
+  @@index([userId])
+  @@index([notificationId])
+}
+
+// ─── EmailTemplate ────────────────────────────────────────────────────────────
+
+model EmailTemplate {
+  id        String   @id @default(cuid())
+  key       String   @unique // ex: "welcome_trial", "payment_confirmed", "subscription_expiring"
+  name      String // ex: "Bienvenue (Essai gratuit)"
+  subject   String
+  bodyHtml  String   @db.Text
+  variables String?  @db.Text // JSON array: ["school_name","plan","expire_date",...]
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── WhatsAppTemplate ─────────────────────────────────────────────────────────
+
+model WhatsAppTemplate {
+  id              String   @id @default(cuid())
+  name            String   @unique // lowercase_underscore — ex: "rappel_paiement_j5"
+  language        String   @default("fr_FR")
+  category        String   @default("TRANSACTIONAL") // TRANSACTIONAL | MARKETING | OTP
+  body            String   @db.Text
+  variables       String?  @db.Text // JSON: [{pos:1, field:"prenom", example:"Jean"},...]
+  buttonsJson     String?  @db.Text // JSON: [{type:"URL"|"QUICK_REPLY", text, url?}]
+  status          String   @default("PENDING") // PENDING | APPROVED | REJECTED | PAUSED
+  metaTemplateId  String?
+  rejectionReason String?
+  isActive        Boolean  @default(false) // true UNIQUEMENT si status = APPROVED via webhook Meta
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ─── LoginLog ─────────────────────────────────────────────────────────────────
+
+model LoginLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  ip        String?
+  userAgent String?
+  success   Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// ─── Session ──────────────────────────────────────────────────────────────────
+
+model Session {
+  id          String       @id @default(cuid())
+  name        String // ex: "Juillet - Septembre 2024"
+  startDate   DateTime
+  endDate     DateTime
+  schoolId    String
+  school      School       @relation(fields: [schoolId], references: [id])
+  enrollments Enrollment[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([schoolId])
+}
+
+model Course {
+  id            String       @id @default(cuid())
+  schoolId      String
+  school        School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  name          String
+  code          String?
+  description   String?      @db.Text
+  language      String
+  level         String
+  price         Float        @default(0)
+  durationHours Int?
+  status        String       @default("ACTIVE")
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  enrollments   Enrollment[]
+
+  @@index([schoolId, status])
+  @@index([schoolId, language])
+  @@index([schoolId, level])
+  @@index([schoolId, name])
+}
+
+// ─── Enrollment ───────────────────────────────────────────────────────────────
+
+model Enrollment {
+  id               String    @id @default(cuid())
+  studentId        String
+  student          Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  sessionId        String?
+  session          Session?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?   @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  language         String // Allemand, Anglais, etc.
+  level            String // A1, A2, B1, etc.
+  status           String    @default("EN_COURS") // EN_COURS, TERMINE, SUSPENDU, ANNULE
+  registrationDate DateTime  @default(now())
+  startDate        DateTime?
+  endDate          DateTime?
+  suspendedAt      DateTime?
+  completedAt      DateTime?
+  cancelledAt      DateTime?
+  price            Float
+  totalPaid        Float     @default(0)
+  balance          Float     @default(0)
+  notes            String?
+  schoolId         String
+  school           School    @relation(fields: [schoolId], references: [id])
+  payments         Payment[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([studentId])
+  @@index([sessionId])
+  @@index([courseId])
+  @@index([schoolId])
+  @@index([status])
+}
+
+// ─── Student ──────────────────────────────────────────────────────────────────
+
+model Student {
+  id          String        @id @default(cuid())
+  firstName   String?
+  lastName    String?
+  name        String
+  email       String?
+  phone       String?
+  gender      String?
+  birthDate   DateTime?
+  parentName  String?
+  parentPhone String?
+  address     String?
+  level       String?
+  language    String?
+  session     String?
+  teacher     String?
+  avatarUrl   String?
+  status      StudentStatus @default(ACTIVE)
+  schoolId    String
+  school      School        @relation(fields: [schoolId], references: [id])
+  enrollments Enrollment[]
+  payments    Payment[]
+  documents   Document[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([schoolId])
+}
+
+// ─── Payment ──────────────────────────────────────────────────────────────────
+
+model Payment {
+  id               String        @id @default(cuid())
+  studentId        String
+  student          Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  enrollmentId     String?
+  enrollment       Enrollment?   @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  amount           Float
+  date             DateTime      @default(now())
+  method           PaymentMethod @default(CASH)
+  purpose          String
+  type             String        @default("TUITION")
+  reference        String?
+  status           String        @default("COMPLETED")
+  receiptUrl       String?
+  receiptGenerated Boolean       @default(false)
+  refundedAt       DateTime?
+  refundAmount     Float?
+  refundReason     String?
+  notes            String?
+  dueDate          DateTime? // Pour détection tranches en retard (Cron 02h00)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([studentId])
+  @@index([enrollmentId])
+  @@index([status])
+  @@index([date])
+  @@index([type])
+}
+
+// ─── AuditLog ─────────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String
+  entityId   String?
+  userId     String
+  userEmail  String
+  userRole   String?
+  actorType  String   @default("USER") // USER | IMPERSONATION | SYSTEM | CRON
+  schoolId   String?
+  school     School?  @relation(fields: [schoolId], references: [id])
+  ip         String?
+  userAgent  String?
+  before     String?  @db.Text // JSON snapshot avant modification
+  details    String?  @db.Text // JSON détails action
+  createdAt  DateTime @default(now())
+
+  @@index([schoolId])
+  @@index([action])
+  @@index([entityType, entityId])
+}
+
+// ─── Notification ─────────────────────────────────────────────────────────────
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  message   String
+  type      String   @default("INFO")
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ─── PlatformSettings ────────────────────────────────────────────────────────
+
+model PlatformSettings {
+  id          String  @id @default(cuid())
+  key         String  @unique
+  value       String  @db.Text
+  description String?
+}
+
+// ─── Document ─────────────────────────────────────────────────────────────────
+
+model Document {
+  id        String   @id @default(cuid())
+  name      String
+  type      String // CONTRACT | INVOICE | RECEIPT | CERTIFICATE | OTHER
+  fileUrl   String
+  size      Int?
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  studentId String?
+  student   Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([schoolId])
+  @@index([studentId])
+}
+
+model SupportTicket {
+  id            String                @id @default(cuid())
+  schoolId      String
+  school        School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  subject       String
+  description   String                @db.Text
+  status        SupportTicketStatus   @default(NEW)
+  priority      SupportTicketPriority @default(MEDIUM)
+  assignedToId  String?
+  assignedTo    User?                 @relation("SupportTicketAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdById   String
+  createdBy     User                  @relation("SupportTicketCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  tags          String?               @db.Text // JSON string array
+  lastMessageAt DateTime?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  replies     SupportTicketReply[]
+  attachments SupportTicketAttachment[]
+
+  @@index([schoolId])
+  @@index([status])
+  @@index([priority])
+  @@index([updatedAt])
+}
+
+model SupportTicketReply {
+  id          String                    @id @default(cuid())
+  ticketId    String
+  ticket      SupportTicket             @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId    String
+  author      User                      @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  message     String                    @db.Text
+  createdAt   DateTime                  @default(now())
+  attachments SupportTicketAttachment[]
+
+  @@index([ticketId])
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model SupportTicketAttachment {
+  id           String              @id @default(cuid())
+  ticketId     String?
+  ticket       SupportTicket?      @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  replyId      String?
+  reply        SupportTicketReply? @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  uploadedById String
+  uploadedBy   User                @relation("SupportAttachmentUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  fileName     String
+  storageKey   String
+  fileUrl      String
+  contentType  String?
+  sizeBytes    Int
+  createdAt    DateTime            @default(now())
+
+  @@index([ticketId])
+  @@index([replyId])
+  @@index([uploadedById])
+  @@index([createdAt])
+}
+
+model ApiRequestMetric {
+  id         String   @id @default(cuid())
+  method     String
+  path       String
+  routeKey   String
+  statusCode Int
+  durationMs Int
+  actorType  String?
+  userId     String?
+  schoolId   String?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  school     School?  @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([routeKey, createdAt])
+  @@index([statusCode, createdAt])
+  @@index([durationMs, createdAt])
+}
+
+model DailyStat {
+  id                String   @id @default(cuid())
+  schoolId          String
+  school            School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  date              DateTime
+  newStudents       Int      @default(0)
+  newEnrollments    Int      @default(0)
+  paymentsCount     Int      @default(0)
+  paymentsAmount    Float    @default(0)
+  activeStudents    Int      @default(0)
+  inactiveStudents  Int      @default(0)
+  outstandingAmount Float    @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([schoolId, date])
+  @@index([date])
+  @@index([schoolId, date])
+}
+

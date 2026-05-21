@@ -1,0 +1,374 @@
+
+> api@0.0.1 start
+> nest start
+
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSystemCacheModule dependencies initialized[39m[38;5;3m +37ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mThrottlerModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +6ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSubscriptionDomainModule dependencies initialized[39m[38;5;3m +10ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStorageModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDocumentsModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTasksModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTransactionsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSessionsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCoursesModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMonitoringModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEnrollmentsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSupportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPlansModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTemplatesModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSearchModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStudentsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSettingsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mBillingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSubscriptionsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDashboardModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mExportModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSchoolsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +10ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/login, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/forgot-password, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reset-password, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/suspended, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/signup, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-email/:token, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-email, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/refresh, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/forgot-password, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/reset-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/resend-verification, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/enable, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/verify, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/disable, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolsController {/api/schools}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/team, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/configuration, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/configuration, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/onboarding, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/onboarding, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/users/invite, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/users/:userId, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/users/:userId/resend-invitation, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/my-school/users/:userId/reset-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/overview-stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/analytics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/documents, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/documents/:docId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/suspend, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/activate, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/impersonate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/impersonate, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/users/invite, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/users/:userId, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/users/:userId/resend-invitation, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/users/:userId/reset-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/impersonation/:sessionId/stop, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/features, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/feature-override, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/feature-override/:feature, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAnalyticsController {/api/schools/:id/analytics}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/analytics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolTeachersController {/api/schools/:id/teachers}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers/:teacherId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers/:teacherId, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers/:teacherId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers/:teacherId/assign-students, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/teachers/:teacherId/unassign-students, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolGeneratedDocumentsController {/api/schools/:id/generated-documents}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/batch, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId/download, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId/mark-printed, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId/send, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId/metadata, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId/regenerate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/generated-documents/:documentId, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mVerifyController {/api/verify}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/verify/:number, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuditController {/api/audit}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/audit, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuditLogsController {/api/audit-logs}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/audit-logs, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPlansController {/api/plans}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/impact, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/duplicate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/activate, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/deactivate, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/schools, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/plans/:id/feature-usage, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSubscriptionsController {/api/subscriptions}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/requests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/my-school/requests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/my-school/transactions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/invoices/:transactionId/pdf, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/invoices/:transactionId/resend, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/requests/:id/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/requests/:id/reject, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/request, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/manual-update, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/payments, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/change-plan, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/extend, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/discount, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/reset-trial, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/force-status, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/subscriptions/school/:schoolId/suspend, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNotificationsController {/api/notifications}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center/send, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center/config, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center/push/subscriptions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center/push/subscriptions, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/school-center/push/subscriptions, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/:id/read, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/read-all, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/global, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/global/stats/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/global, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/available-global, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStudentsController {/api/students}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/bulk, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/export, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/suggestions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/privacy, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/privacy, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/privacy/export, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/privacy/export/pdf, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/anonymize, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/archive, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/archive, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/restore, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id/restore, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/students/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentsController {/api/payments}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/student/:studentId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/:paymentId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/:paymentId, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/payments/:paymentId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTransactionsController {/api/transactions}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/export, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/manual, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/:id/confirm, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMonitoringController {/api/monitoring}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/health, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/health/history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/metrics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/http, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/logs, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/monitoring/logs/export, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSearchController {/api/search}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/search/global, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSettingsController {/api/settings}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/bulk, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/test-email, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/trigger-backup, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/email-templates, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/email-templates/:id, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/whatsapp-templates, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/whatsapp-templates/:id, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/branding, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/test-whatsapp, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/maintenance, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/maintenance, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/environment, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/environment, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/environment/restart-request, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/super-admins, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/super-admin-permissions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/me/access, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/super-admins, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/super-admins/:id/permissions, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/super-admins/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/users/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/users/:id/login-logs, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/users/:id/status, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPublicSettingsController {/api/settings/maintenance}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings/maintenance/public-status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mExportController {/api/exports}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/schools/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/schools/excel, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/audit/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/transactions/csv, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/subscriptions/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/revenue/pdf, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/schools/:id/pdf, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/schools/:id/audit/csv, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/students/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/students/excel, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/enrollments/csv, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/payments/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/teachers/csv, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/subscriptions/excel, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/documents/csv, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/school/bulk/zip, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/exports/platform/bulk/zip, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mBillingController {/api/billing}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/billing/checkout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/billing/transactions/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/billing/webhooks/mtn, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/billing/webhooks/orange, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSupportController {/api/admin/support}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/tickets, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/overview, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/tickets/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/attachments/:id/download, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/tickets, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/tickets/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/tickets/:id/reply, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolSupportController {/api/support/my-school}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/tickets, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/tickets/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/attachments/:id/download, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/tickets, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/tickets/:id/reply, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mKnowledgeBaseController {/api/admin/support/knowledge-base}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/knowledge-base, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/knowledge-base/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/knowledge-base, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/support/knowledge-base/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolKnowledgeBaseController {/api/support/my-school/knowledge-base}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/knowledge-base, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/support/my-school/knowledge-base/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mReportsController {/api/reports}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/receipt/:paymentId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/certificate/:studentId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/transactions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/audit-logs, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/schools, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/revenue, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/subscriptions, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/admin/summary, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDashboardController {/api/dashboard}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/superadmin/stats, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/superadmin/alerts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/superadmin/alert-rules, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/superadmin/alert-rules, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/superadmin/analytics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dashboard/school/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSuperadminController {/api/superadmin}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/superadmin/stats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:44 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/superadmin/alerts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/superadmin/analytics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/superadmin/alert-rules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/superadmin/alert-rules, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTemplatesController {/api/templates}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/email, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/email/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/email/:id/toggle, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/whatsapp, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/whatsapp/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/templates/whatsapp/:id/toggle, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSessionsController {/api/sessions}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/sessions, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/sessions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/sessions/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/sessions/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/sessions/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mEnrollmentsController {/api/enrollments}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id/suspend, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id/reactivate, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id/complete, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id/cancel, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/enrollments/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCoursesController {/api/courses}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/courses, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/courses, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/courses/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/courses/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/courses/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/login-logs, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/resend-invitation, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/reset-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDocumentsController {/api/documents}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/batch, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id/download, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id/send, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id/metadata, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id/regenerate, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/documents/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18564  - [39m17/03/2026 22:31:45 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +168ms[39m
+Application is running on: http://localhost:3110
+[DASHBOARD] Part 1 (Basic counts/MRR): 68.673ms
+[DASHBOARD] Part 2 (Churn): 7.117ms
+[DASHBOARD] Part 3 (Complexity Queries): 344.327ms
+[DASHBOARD] Part 1 (Basic counts/MRR): 15.434ms
+[DASHBOARD] Part 2 (Churn): 7.723ms
+[DASHBOARD] Part 3 (Complexity Queries): 85.329ms
+[DASHBOARD] Part 1 (Basic counts/MRR): 5.955ms
+[DASHBOARD] Part 2 (Churn): 4.692ms
+[DASHBOARD] Part 3 (Complexity Queries): 79.644ms

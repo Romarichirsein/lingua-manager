@@ -1,0 +1,2 @@
+﻿src/subscriptions/subscriptions.module.ts(2,32): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.
+src/subscriptions/tasks.service.ts(2,38): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.

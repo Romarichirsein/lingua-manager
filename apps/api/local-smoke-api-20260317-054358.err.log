@@ -1,0 +1,29 @@
+(node:11244) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17304) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 17304  - [39m17/03/2026 05:44:20 [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39mUndefinedModuleException [Error]: Nest cannot create the SchoolsModule instance.
+The module at index [1] of the SchoolsModule "imports" array is undefined.
+
+Potential causes:
+- A circular dependency between modules. Use forwardRef() to avoid it. Read more: https://docs.nestjs.com/fundamentals/circular-dependency
+- The module at index [1] is of type "undefined". Check your import statements and the type of the module.
+
+Scope [AppModule -> AuthModule -> SubscriptionsModule -> NotificationsModule]
+    at DependenciesScanner.scanForModules (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:64:23)
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+    at async DependenciesScanner.scanForModules (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:72:32)
+    at async DependenciesScanner.scanForModules (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:72:32)
+    at async DependenciesScanner.scanForModules (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:72:32)
+    at async DependenciesScanner.scanForModules (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:72:32)
+    at async DependenciesScanner.scan (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\scanner.js:28:9)
+    at async C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\nest-factory.js:111:17
+    at async ExceptionsZone.asyncRun (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\errors\exceptions-zone.js:22:13)
+    at async NestFactoryStatic.initialize (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\nest-factory.js:110:13)
+npm error Lifecycle script `start` failed with error:
+npm error code 1
+npm error path C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error workspace api@0.0.1
+npm error location C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c nest start

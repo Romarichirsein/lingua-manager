@@ -1,0 +1,18 @@
+﻿{
+    "apiPid":  null,
+    "schoolEmail":  "teamimport.20260314054804@school.local",
+    "initialOwnerUserId":  "cmmpuhny60021uqvwuyn9vno0",
+    "initialOwnerRoleLabel":  "Owner",
+    "invitedRoleLabel":  "Manager",
+    "invitedFromTeamRoleLabel":  "Manager",
+    "transferredOwnerUserId":  "cmmpui9qe002cuqvw964txnn9",
+    "transferredOwnerRoleLabel":  "Owner",
+    "previousOwnerIsOwner":  false,
+    "previousOwnerRoleLabel":  "Admin",
+    "skipImportCreated":  1,
+    "skipImportSkipped":  1,
+    "updateImportUpdated":  1,
+    "updatedStudentName":  "Import Beta20260314054804",
+    "updatedStudentStatus":  "INACTIVE",
+    "updatedStudentPhone":  "696054804"
+}

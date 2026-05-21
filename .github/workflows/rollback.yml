@@ -1,0 +1,39 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Environment to rollback
+        required: true
+        default: production
+        type: choice
+        options:
+          - staging
+          - production
+      release:
+        description: Optional release identifier to rollback to
+        required: false
+        type: string
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Trigger rollback hook
+        env:
+          DEPLOY_HOOK_URL: ${{ inputs.target == 'production' && secrets.PRODUCTION_ROLLBACK_HOOK_URL || secrets.STAGING_ROLLBACK_HOOK_URL }}
+          DEPLOY_HOOK_TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
+          DEPLOY_ENVIRONMENT: ${{ inputs.target }}
+          DEPLOY_ACTION: rollback
+          DEPLOY_RELEASE: ${{ inputs.release }}
+        run: node scripts/deploy-hook.mjs

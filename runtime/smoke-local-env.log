@@ -1,0 +1,77 @@
+
+> smoke:local
+> powershell -ExecutionPolicy Bypass -File ./scripts/run-local-superadmin-smoke.ps1
+
+Base locale prete.
+DATABASE_URL=postgresql://postgres@127.0.0.1:55432/linguamanager?schema=public
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Loaded Prisma config from prisma.config.ts.
+
+warn The Prisma config file in prisma.config.ts overrides the deprecated `package.json#prisma` property in package.json.
+  For more information, see: https://pris.ly/prisma-config
+
+Prisma config detected, skipping environment variable loading.
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "linguamanager", schema "public" at "127.0.0.1:55432"
+
+The database is already in sync with the Prisma schema.
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Loaded Prisma config from prisma.config.ts.
+
+warn The Prisma config file in prisma.config.ts overrides the deprecated `package.json#prisma` property in package.json.
+  For more information, see: https://pris.ly/prisma-config
+
+Prisma config detected, skipping environment variable loading.
+Running seed command `node node_modules/ts-node/dist/bin.js prisma/seed.ts` ...
+[seed] Starting seed...
+(node:11284) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[seed] Super admin ensured: admin@lingua.com
+[seed] Plan ensured: BASIC
+[seed] Plan ensured: PRO
+[seed] Plan ensured: PREMIUM
+[seed] School and admin ensured: ADS Institut (admin@adsinstitut.cm)
+[seed] School and admin ensured: Lingua Academy Douala (admin@linguaacademydouala.com)
+[seed] School and admin ensured: Sahel Languages (admin@sahellanguages.com)
+[seed] School and admin ensured: Abidjan Lingua (admin@abidjanlingua.com)
+[seed] Seed finished successfully.
+
+The seed command has been executed.
+API logs: apps/api/local-smoke-api-20260317-044514.out.log / apps/api/local-smoke-api-20260317-044514.err.log
+
+> smoke:superadmin
+> npm run smoke:superadmin --workspace=api
+
+
+> api@0.0.1 smoke:superadmin
+> node scripts/superadmin-smoke.mjs
+
+[36m[SMOKE][0m Auth login (super admin) ... [32mOK[0m
+[36m[SMOKE][0m Dashboard superadmin stats ... [32mOK[0m
+[36m[SMOKE][0m Dashboard superadmin alerts ... [32mOK[0m
+[36m[SMOKE][0m Dashboard superadmin analytics ... [32mOK[0m
+[36m[SMOKE][0m Transactions stats ... [32mOK[0m
+[36m[SMOKE][0m Reports summary ... [32mOK[0m
+[36m[SMOKE][0m Monitoring health ... [32mOK[0m
+[36m[SMOKE][0m Global notifications listing ... [32mOK[0m
+[36m[SMOKE][0m Support tickets listing ... [32mOK[0m
+[36m[SMOKE][0m Support knowledge base create -> school read ... [32mOK[0m
+[36m[SMOKE][0m Settings listing ... [32mOK[0m
+[36m[SMOKE][0m Environment variables listing -> update -> restart request ... [32mOK[0m
+[36m[SMOKE][0m Super admin access snapshot ... [32mOK[0m
+[36m[SMOKE][0m Global users listing ... [32mOK[0m
+[36m[SMOKE][0m Limited super admin permission enforcement ... [32mOK[0m
+[36m[SMOKE][0m Subscription flow create -> payment -> expiry update ... [32mOK[0m
+[36m[SMOKE][0m Maintenance mode blocks school admins and keeps super admin access ... [32mOK[0m
+[36m[SMOKE][0m Cleanup temporary smoke school ... [32mOK[0m
+[36m[SMOKE][0m Cleanup temporary limited super admin ... [32mOK[0m
+
+[36m[SMOKE][0m Passed: 19
+[36m[SMOKE][0m Failed: 0
+[32m[SMOKE] Super Admin smoke suite completed successfully.[0m
+Smoke locale super admin terminee avec succes.

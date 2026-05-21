@@ -1,0 +1,11 @@
+(node:23300) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:10992) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm error Lifecycle script `start` failed with error:
+npm error code 4294967295
+npm error path C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error workspace api@0.0.1
+npm error location C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c nest start

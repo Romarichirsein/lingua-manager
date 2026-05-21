@@ -1,0 +1,42 @@
+﻿[
+    {
+        "route":  "/login",
+        "status":  200
+    },
+    {
+        "route":  "/signup",
+        "status":  200
+    },
+    {
+        "route":  "/verify-email",
+        "status":  200
+    },
+    {
+        "route":  "/onboarding",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/documents",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/school-settings",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/reports/financial",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/enrollments/calendar",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/teachers",
+        "status":  200
+    },
+    {
+        "route":  "/dashboard/support",
+        "status":  200
+    }
+]

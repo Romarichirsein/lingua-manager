@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build API
+        run: npm run build --workspace=api
+
+      - name: Run API E2E
+        env:
+          NODE_ENV: test
+          DISABLE_BULLMQ: "true"
+        run: npm run test:e2e --workspace=api -- --runInBand
+
+      - name: Build Web
+        run: npm run build --workspace=web
+
+      - name: API coverage
+        run: npm run test:cov --workspace=api -- --runInBand

@@ -1,0 +1,3 @@
+﻿app/dashboard/layout.tsx(31,25): error TS2307: Cannot find module '@/components/ui/sonner' or its corresponding type declarations.
+app/dashboard/settings/page.tsx(457,46): error TS2304: Cannot find name 'ShieldCheck'.
+components/command-menu.tsx(13,8): error TS2307: Cannot find module '@/components/ui/command' or its corresponding type declarations.

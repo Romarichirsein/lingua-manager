@@ -1,0 +1,5 @@
+﻿prisma/seed.ts(47,26): error TS2345: Argument of type '{ id: string; name: string; isActive: boolean; createdAt: Date; updatedAt: Date; description: string | null; price: number; durationDays: number; maxStudents: number | null; maxUsers: number | null; features: string | null; }' is not assignable to parameter of type 'never'.
+prisma/seed.ts(59,46): error TS2339: Property 'name' does not exist on type 'never'.
+prisma/seed.ts(73,26): error TS2339: Property 'id' does not exist on type 'never'.
+src/subscriptions/subscriptions.module.ts(2,32): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.
+src/subscriptions/tasks.service.ts(2,38): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.

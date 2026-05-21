@@ -1,0 +1,612 @@
+2026-03-16 22:01:15.993 WAT [12504] LOG:  starting PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+2026-03-16 22:01:15.994 WAT [12504] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-03-16 22:01:16.127 WAT [17396] LOG:  database system was shut down at 2026-03-16 22:01:06 WAT
+2026-03-16 22:01:16.145 WAT [12504] LOG:  database system is ready to accept connections
+2026-03-16 22:02:34.331 WAT [9500] ERROR:  relation "School" does not exist
+2026-03-16 22:02:34.331 WAT [9500] CONTEXT:  SQL statement "ALTER TABLE "SupportTicket"
+	      ADD CONSTRAINT "SupportTicket_schoolId_fkey"
+	      FOREIGN KEY ("schoolId") REFERENCES "School"("id")
+	      ON DELETE CASCADE ON UPDATE CASCADE"
+	PL/pgSQL function inline_code_block line 6 at SQL statement
+2026-03-16 22:02:34.331 WAT [9500] STATEMENT:  -- Support tickets (Super Admin module)
+	-- Generated manually to align with schema.prisma additions.
+	
+	CREATE TABLE IF NOT EXISTS "SupportTicket" (
+	  "id" TEXT NOT NULL,
+	  "schoolId" TEXT NOT NULL,
+	  "subject" TEXT NOT NULL,
+	  "description" TEXT NOT NULL,
+	  "status" TEXT NOT NULL DEFAULT 'NEW',
+	  "priority" TEXT NOT NULL DEFAULT 'MEDIUM',
+	  "assignedToId" TEXT,
+	  "createdById" TEXT NOT NULL,
+	  "tags" TEXT,
+	  "lastMessageAt" TIMESTAMP(3),
+	  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	  "updatedAt" TIMESTAMP(3) NOT NULL,
+	  CONSTRAINT "SupportTicket_pkey" PRIMARY KEY ("id")
+	);
+	
+	CREATE TABLE IF NOT EXISTS "SupportTicketReply" (
+	  "id" TEXT NOT NULL,
+	  "ticketId" TEXT NOT NULL,
+	  "authorId" TEXT NOT NULL,
+	  "message" TEXT NOT NULL,
+	  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	  CONSTRAINT "SupportTicketReply_pkey" PRIMARY KEY ("id")
+	);
+	
+	CREATE INDEX IF NOT EXISTS "SupportTicket_schoolId_idx" ON "SupportTicket"("schoolId");
+	CREATE INDEX IF NOT EXISTS "SupportTicket_status_idx" ON "SupportTicket"("status");
+	CREATE INDEX IF NOT EXISTS "SupportTicket_priority_idx" ON "SupportTicket"("priority");
+	CREATE INDEX IF NOT EXISTS "SupportTicket_updatedAt_idx" ON "SupportTicket"("updatedAt");
+	
+	CREATE INDEX IF NOT EXISTS "SupportTicketReply_ticketId_idx" ON "SupportTicketReply"("ticketId");
+	CREATE INDEX IF NOT EXISTS "SupportTicketReply_authorId_idx" ON "SupportTicketReply"("authorId");
+	CREATE INDEX IF NOT EXISTS "SupportTicketReply_createdAt_idx" ON "SupportTicketReply"("createdAt");
+	
+	DO $$
+	BEGIN
+	  IF NOT EXISTS (
+	    SELECT 1 FROM pg_constraint WHERE conname = 'SupportTicket_schoolId_fkey'
+	  ) THEN
+	    ALTER TABLE "SupportTicket"
+	      ADD CONSTRAINT "SupportTicket_schoolId_fkey"
+	      FOREIGN KEY ("schoolId") REFERENCES "School"("id")
+	      ON DELETE CASCADE ON UPDATE CASCADE;
+	  END IF;
+	END $$;
+	
+	DO $$
+	BEGIN
+	  IF NOT EXISTS (
+	    SELECT 1 FROM pg_constraint WHERE conname = 'SupportTicket_assignedToId_fkey'
+	  ) THEN
+	    ALTER TABLE "SupportTicket"
+	      ADD CONSTRAINT "SupportTicket_assignedToId_fkey"
+	      FOREIGN KEY ("assignedToId") REFERENCES "User"("id")
+	      ON DELETE SET NULL ON UPDATE CASCADE;
+	  END IF;
+	END $$;
+	
+	DO $$
+	BEGIN
+	  IF NOT EXISTS (
+	    SELECT 1 FROM pg_constraint WHERE conname = 'SupportTicket_createdById_fkey'
+	  ) THEN
+	    ALTER TABLE "SupportTicket"
+	      ADD CONSTRAINT "SupportTicket_createdById_fkey"
+	      FOREIGN KEY ("createdById") REFERENCES "User"("id")
+	      ON DELETE RESTRICT ON UPDATE CASCADE;
+	  END IF;
+	END $$;
+	
+	DO $$
+	BEGIN
+	  IF NOT EXISTS (
+	    SELECT 1 FROM pg_constraint WHERE conname = 'SupportTicketReply_ticketId_fkey'
+	  ) THEN
+	    ALTER TABLE "SupportTicketReply"
+	      ADD CONSTRAINT "SupportTicketReply_ticketId_fkey"
+	      FOREIGN KEY ("ticketId") REFERENCES "SupportTicket"("id")
+	      ON DELETE CASCADE ON UPDATE CASCADE;
+	  END IF;
+	END $$;
+	
+	DO $$
+	BEGIN
+	  IF NOT EXISTS (
+	    SELECT 1 FROM pg_constraint WHERE conname = 'SupportTicketReply_authorId_fkey'
+	  ) THEN
+	    ALTER TABLE "SupportTicketReply"
+	      ADD CONSTRAINT "SupportTicketReply_authorId_fkey"
+	      FOREIGN KEY ("authorId") REFERENCES "User"("id")
+	      ON DELETE RESTRICT ON UPDATE CASCADE;
+	  END IF;
+	END $$;
+	
+	
+2026-03-16 22:06:16.124 WAT [21488] LOG:  checkpoint starting: time
+2026-03-16 22:08:12.521 WAT [18660] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:08:22.575 WAT [21488] LOG:  checkpoint complete: wrote 1085 buffers (6.6%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=125.943 s, sync=0.342 s, total=126.451 s; sync files=448, longest=0.020 s, average=0.001 s; distance=5690 kB, estimate=5690 kB; lsn=0/1D861C0, redo lsn=0/1D7FBC8
+2026-03-16 22:10:47.172 WAT [22260] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.173 WAT [68] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.173 WAT [19624] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.173 WAT [300] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.174 WAT [5208] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.174 WAT [21588] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.174 WAT [17960] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.176 WAT [20212] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.177 WAT [18956] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:10:47.178 WAT [5328] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:11:16.607 WAT [21488] LOG:  checkpoint starting: time
+2026-03-16 22:11:20.208 WAT [21488] LOG:  checkpoint complete: wrote 31 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.529 s, sync=0.027 s, total=3.602 s; sync files=23, longest=0.004 s, average=0.002 s; distance=38 kB, estimate=5125 kB; lsn=0/1D897C8, redo lsn=0/1D89770
+2026-03-16 22:16:16.260 WAT [21488] LOG:  checkpoint starting: time
+2026-03-16 22:16:20.659 WAT [21488] LOG:  checkpoint complete: wrote 24 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.117 s, sync=0.204 s, total=4.400 s; sync files=25, longest=0.073 s, average=0.009 s; distance=51 kB, estimate=4617 kB; lsn=0/1D96640, redo lsn=0/1D965B0
+2026-03-16 22:17:25.381 WAT [12504] LOG:  received fast shutdown request
+2026-03-16 22:17:25.385 WAT [12504] LOG:  aborting any active transactions
+2026-03-16 22:17:25.402 WAT [12504] LOG:  background worker "logical replication launcher" (PID 5996) exited with exit code 1
+2026-03-16 22:17:25.407 WAT [21488] LOG:  shutting down
+2026-03-16 22:17:25.408 WAT [21488] LOG:  checkpoint starting: shutdown immediate
+2026-03-16 22:17:25.424 WAT [21488] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.018 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=4156 kB; lsn=0/1D966F0, redo lsn=0/1D966F0
+2026-03-16 22:17:25.471 WAT [12504] LOG:  database system is shut down
+2026-03-16 22:49:16.559 WAT [23136] LOG:  starting PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+2026-03-16 22:49:16.560 WAT [23136] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-03-16 22:49:16.720 WAT [7264] LOG:  database system was shut down at 2026-03-16 22:17:25 WAT
+2026-03-16 22:49:16.831 WAT [23136] LOG:  database system is ready to accept connections
+2026-03-16 22:50:12.829 WAT [20984] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:51:20.295 WAT [14448] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-16 22:54:16.837 WAT [17476] LOG:  checkpoint starting: time
+2026-03-16 22:54:20.055 WAT [17476] LOG:  checkpoint complete: wrote 29 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.181 s, sync=0.021 s, total=3.218 s; sync files=29, longest=0.002 s, average=0.001 s; distance=94 kB, estimate=94 kB; lsn=0/1DAE280, redo lsn=0/1DAE1F0
+2026-03-16 22:59:16.071 WAT [17476] LOG:  checkpoint starting: time
+2026-03-16 22:59:16.532 WAT [17476] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.442 s, sync=0.006 s, total=0.461 s; sync files=5, longest=0.003 s, average=0.002 s; distance=13 kB, estimate=86 kB; lsn=0/1DB16F8, redo lsn=0/1DB16A0
+2026-03-16 23:04:16.534 WAT [17476] LOG:  checkpoint starting: time
+2026-03-16 23:04:16.908 WAT [17476] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.332 s, sync=0.007 s, total=0.374 s; sync files=4, longest=0.004 s, average=0.002 s; distance=11 kB, estimate=79 kB; lsn=0/1DB4688, redo lsn=0/1DB4630
+2026-03-16 23:09:16.913 WAT [17476] LOG:  checkpoint starting: time
+2026-03-16 23:09:20.356 WAT [17476] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.132 s, sync=0.025 s, total=3.443 s; sync files=2, longest=0.024 s, average=0.013 s; distance=5 kB, estimate=71 kB; lsn=0/1DB5C98, redo lsn=0/1DB5C40
+2026-03-17 04:27:12.436 WAT [18404] LOG:  starting PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+2026-03-17 04:27:12.437 WAT [18404] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-03-17 04:27:12.596 WAT [18748] LOG:  database system was interrupted; last known up at 2026-03-16 23:09:20 WAT
+2026-03-17 04:27:22.616 WAT [18748] LOG:  could not open file "./postgres.log": sharing violation
+2026-03-17 04:27:22.616 WAT [18748] DETAIL:  Continuing to retry for 30 seconds.
+2026-03-17 04:27:22.616 WAT [18748] HINT:  You might have antivirus, backup, or similar software interfering with the database system.
+2026-03-17 04:27:49.720 WAT [18748] LOG:  syncing data directory (fsync), elapsed time: 37.12 s, current path: ./postgresql.auto.conf
+2026-03-17 04:27:49.724 WAT [18748] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-03-17 04:27:49.777 WAT [18748] LOG:  redo starts at 0/1DB5C40
+2026-03-17 04:27:49.779 WAT [18748] LOG:  invalid record length at 0/1DB7830: expected at least 24, got 0
+2026-03-17 04:27:49.779 WAT [18748] LOG:  redo done at 0/1DB77F8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-03-17 04:27:49.785 WAT [13996] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-03-17 04:27:49.802 WAT [13996] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.003 s, total=0.020 s; sync files=3, longest=0.002 s, average=0.001 s; distance=6 kB, estimate=6 kB; lsn=0/1DB7830, redo lsn=0/1DB7830
+2026-03-17 04:27:49.826 WAT [18404] LOG:  database system is ready to accept connections
+2026-03-17 04:32:49.805 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:32:52.809 WAT [13996] LOG:  checkpoint complete: wrote 26 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.933 s, sync=0.041 s, total=3.005 s; sync files=25, longest=0.015 s, average=0.002 s; distance=66 kB, estimate=66 kB; lsn=0/1DC83C0, redo lsn=0/1DC8368
+2026-03-17 04:37:49.812 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:37:52.964 WAT [13996] LOG:  checkpoint complete: wrote 28 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.073 s, sync=0.062 s, total=3.153 s; sync files=28, longest=0.039 s, average=0.003 s; distance=89 kB, estimate=89 kB; lsn=0/1DDE930, redo lsn=0/1DDE8A0
+2026-03-17 04:42:49.966 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:42:50.540 WAT [13996] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.546 s, sync=0.013 s, total=0.575 s; sync files=6, longest=0.007 s, average=0.003 s; distance=22 kB, estimate=82 kB; lsn=0/1DE4330, redo lsn=0/1DE42D8
+2026-03-17 04:47:49.556 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:47:52.944 WAT [13996] LOG:  checkpoint complete: wrote 26 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.273 s, sync=0.050 s, total=3.388 s; sync files=26, longest=0.031 s, average=0.002 s; distance=88 kB, estimate=88 kB; lsn=0/1DFA588, redo lsn=0/1DFA530
+2026-03-17 04:52:49.958 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:52:50.641 WAT [13996] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.654 s, sync=0.013 s, total=0.684 s; sync files=6, longest=0.005 s, average=0.003 s; distance=28 kB, estimate=82 kB; lsn=0/1E01940, redo lsn=0/1E018E8
+2026-03-17 04:57:49.649 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 04:57:52.717 WAT [13996] LOG:  checkpoint complete: wrote 25 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.982 s, sync=0.050 s, total=3.068 s; sync files=26, longest=0.010 s, average=0.002 s; distance=83 kB, estimate=83 kB; lsn=0/1E22BC0, redo lsn=0/1E165B0
+2026-03-17 04:57:55.492 WAT [19180] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 05:02:49.730 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:02:55.127 WAT [13996] LOG:  checkpoint complete: wrote 41 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.166 s, sync=0.205 s, total=5.397 s; sync files=33, longest=0.025 s, average=0.007 s; distance=182 kB, estimate=182 kB; lsn=0/1E43E40, redo lsn=0/1E43DE8
+2026-03-17 05:07:49.152 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:07:50.350 WAT [13996] LOG:  checkpoint complete: wrote 7 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.144 s, sync=0.011 s, total=1.197 s; sync files=6, longest=0.004 s, average=0.002 s; distance=43 kB, estimate=168 kB; lsn=0/1E4ED68, redo lsn=0/1E4ED10
+2026-03-17 05:10:34.144 WAT [13448] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 05:12:49.381 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:12:54.437 WAT [13996] LOG:  checkpoint complete: wrote 38 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.996 s, sync=0.035 s, total=5.057 s; sync files=31, longest=0.012 s, average=0.002 s; distance=203 kB, estimate=203 kB; lsn=0/1EA2F90, redo lsn=0/1E819C8
+2026-03-17 05:13:31.223 WAT [7248] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 05:17:49.478 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:17:54.560 WAT [13996] LOG:  checkpoint complete: wrote 44 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.987 s, sync=0.033 s, total=5.082 s; sync files=32, longest=0.007 s, average=0.001 s; distance=248 kB, estimate=248 kB; lsn=0/1EBFB60, redo lsn=0/1EBFAD0
+2026-03-17 05:22:49.571 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:22:52.961 WAT [13996] LOG:  checkpoint complete: wrote 30 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.352 s, sync=0.021 s, total=3.390 s; sync files=27, longest=0.002 s, average=0.001 s; distance=142 kB, estimate=237 kB; lsn=0/1EE34B0, redo lsn=0/1EE3458
+2026-03-17 05:47:50.013 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:48:08.811 WAT [13996] LOG:  checkpoint complete: wrote 172 buffers (1.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=18.716 s, sync=0.065 s, total=18.798 s; sync files=112, longest=0.002 s, average=0.001 s; distance=604 kB, estimate=604 kB; lsn=0/1F7A580, redo lsn=0/1F7A4F0
+2026-03-17 05:52:50.827 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:52:52.061 WAT [13996] LOG:  checkpoint complete: wrote 11 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.205 s, sync=0.013 s, total=1.235 s; sync files=9, longest=0.007 s, average=0.002 s; distance=56 kB, estimate=549 kB; lsn=0/1F886A8, redo lsn=0/1F88650
+2026-03-17 05:57:50.074 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 05:57:50.859 WAT [13996] LOG:  checkpoint complete: wrote 7 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.768 s, sync=0.005 s, total=0.785 s; sync files=4, longest=0.002 s, average=0.002 s; distance=45 kB, estimate=498 kB; lsn=0/1F93BE0, redo lsn=0/1F93B88
+2026-03-17 20:58:35.607 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 20:58:51.554 WAT [13996] LOG:  checkpoint complete: wrote 145 buffers (0.9%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=15.849 s, sync=0.080 s, total=15.948 s; sync files=125, longest=0.007 s, average=0.001 s; distance=611 kB, estimate=611 kB; lsn=0/202CA48, redo lsn=0/202C9B8
+2026-03-17 21:02:16.211 WAT [3712] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 21:02:16.211 WAT [3712] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3Nzc3MzYsImV4cCI6MTc3NDM4MjUzNn0.CPEQOoglYmQUsvy8zI5x4zZ0t0la_xQnPvPCtyAbMrQ) already exists.
+2026-03-17 21:02:16.211 WAT [3712] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 21:02:33.597 WAT [20448] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 21:02:46.001 WAT [3404] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 21:02:46.001 WAT [3404] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3Nzc3NjUsImV4cCI6MTc3NDM4MjU2NX0.TECGxTohzHdPAB6GPkmWn-4NAFG7ljMXUmoEwjXybNA) already exists.
+2026-03-17 21:02:46.001 WAT [3404] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 21:03:01.670 WAT [11628] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 21:03:35.567 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:03:46.800 WAT [13996] LOG:  checkpoint complete: wrote 102 buffers (0.6%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=11.156 s, sync=0.065 s, total=11.234 s; sync files=83, longest=0.006 s, average=0.001 s; distance=405 kB, estimate=590 kB; lsn=0/20A9CA0, redo lsn=0/2091EB0
+2026-03-17 21:03:52.322 WAT [10540] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 21:03:52.322 WAT [10540] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3Nzc4MzIsImV4cCI6MTc3NDM4MjYzMn0.49--oH-IQzjzM5iL2Q9Rps7XGNAOErQ1MbtgLM1mExo) already exists.
+2026-03-17 21:03:52.322 WAT [10540] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 21:08:35.817 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:08:47.619 WAT [13996] LOG:  checkpoint complete: wrote 107 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=11.713 s, sync=0.069 s, total=11.803 s; sync files=77, longest=0.007 s, average=0.001 s; distance=428 kB, estimate=574 kB; lsn=0/20FD178, redo lsn=0/20FD0E8
+2026-03-17 21:13:35.625 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:13:37.616 WAT [13996] LOG:  checkpoint complete: wrote 18 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.967 s, sync=0.005 s, total=1.991 s; sync files=6, longest=0.002 s, average=0.001 s; distance=116 kB, estimate=528 kB; lsn=0/211A4F0, redo lsn=0/211A498
+2026-03-17 21:18:35.622 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:18:39.164 WAT [13996] LOG:  checkpoint complete: wrote 32 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.514 s, sync=0.012 s, total=3.542 s; sync files=7, longest=0.007 s, average=0.002 s; distance=254 kB, estimate=501 kB; lsn=0/2159D80, redo lsn=0/2159CF0
+2026-03-17 21:23:35.170 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:23:37.708 WAT [13996] LOG:  checkpoint complete: wrote 23 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.512 s, sync=0.008 s, total=2.539 s; sync files=7, longest=0.003 s, average=0.002 s; distance=237 kB, estimate=475 kB; lsn=0/21953F0, redo lsn=0/2195398
+2026-03-17 21:28:35.733 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:28:40.901 WAT [13996] LOG:  checkpoint complete: wrote 35 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.132 s, sync=0.014 s, total=5.169 s; sync files=7, longest=0.008 s, average=0.002 s; distance=281 kB, estimate=455 kB; lsn=0/21DB998, redo lsn=0/21DB908
+2026-03-17 21:38:35.911 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:38:41.438 WAT [13996] LOG:  checkpoint complete: wrote 50 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.480 s, sync=0.029 s, total=5.528 s; sync files=41, longest=0.002 s, average=0.001 s; distance=260 kB, estimate=436 kB; lsn=0/221ECA0, redo lsn=0/221CCD0
+2026-03-17 21:43:35.445 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:43:42.272 WAT [13996] LOG:  checkpoint complete: wrote 62 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.789 s, sync=0.024 s, total=6.827 s; sync files=27, longest=0.006 s, average=0.001 s; distance=389 kB, estimate=431 kB; lsn=0/227E368, redo lsn=0/227E310
+2026-03-17 21:48:35.282 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:48:41.768 WAT [13996] LOG:  checkpoint complete: wrote 59 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.467 s, sync=0.011 s, total=6.486 s; sync files=8, longest=0.007 s, average=0.002 s; distance=476 kB, estimate=476 kB; lsn=0/22F5568, redo lsn=0/22F54D8
+2026-03-17 21:53:35.783 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:53:39.898 WAT [13996] LOG:  checkpoint complete: wrote 37 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.071 s, sync=0.012 s, total=4.116 s; sync files=7, longest=0.007 s, average=0.002 s; distance=425 kB, estimate=471 kB; lsn=0/235FC60, redo lsn=0/235FC08
+2026-03-17 21:55:26.715 WAT [8648] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 21:55:26.715 WAT [8648] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3ODA5MjYsImV4cCI6MTc3NDM4NTcyNn0.rLbCveUnZwSsz-V-BQaWE66FG0UoL05WG3B5TAunEKU) already exists.
+2026-03-17 21:55:26.715 WAT [8648] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 21:58:35.904 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 21:58:50.568 WAT [13996] LOG:  checkpoint complete: wrote 132 buffers (0.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=14.604 s, sync=0.049 s, total=14.665 s; sync files=69, longest=0.006 s, average=0.001 s; distance=698 kB, estimate=698 kB; lsn=0/240E590, redo lsn=0/240E500
+2026-03-17 22:01:38.225 WAT [12284] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 22:01:38.225 WAT [12284] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3ODEyOTgsImV4cCI6MTc3NDM4NjA5OH0.KJFiGFI_bf20SE3ZkewQHRVLGfSN84tSqVKhtJHn5ig) already exists.
+2026-03-17 22:01:38.225 WAT [12284] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 22:01:38.381 WAT [21704] ERROR:  duplicate key value violates unique constraint "RefreshToken_token_key"
+2026-03-17 22:01:38.381 WAT [21704] DETAIL:  Key (token)=(eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW10bzl2YXMwMDBmdXF3Y3g5ZGw4dzBqIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3NzM3ODEyOTgsImV4cCI6MTc3NDM4NjA5OH0.KJFiGFI_bf20SE3ZkewQHRVLGfSN84tSqVKhtJHn5ig) already exists.
+2026-03-17 22:01:38.381 WAT [21704] STATEMENT:  INSERT INTO "public"."RefreshToken" ("id","token","userId","expiresAt","createdAt") VALUES ($1,$2,$3,$4,$5) RETURNING "public"."RefreshToken"."id", "public"."RefreshToken"."token", "public"."RefreshToken"."userId", "public"."RefreshToken"."expiresAt", "public"."RefreshToken"."createdAt"
+2026-03-17 22:03:35.575 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:03:49.034 WAT [13996] LOG:  checkpoint complete: wrote 121 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=13.375 s, sync=0.069 s, total=13.459 s; sync files=80, longest=0.007 s, average=0.001 s; distance=523 kB, estimate=680 kB; lsn=0/2491380, redo lsn=0/24912F0
+2026-03-17 22:08:35.049 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:08:48.442 WAT [13996] LOG:  checkpoint complete: wrote 121 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=13.319 s, sync=0.060 s, total=13.393 s; sync files=89, longest=0.006 s, average=0.001 s; distance=692 kB, estimate=692 kB; lsn=0/253E5C8, redo lsn=0/253E538
+2026-03-17 22:13:35.456 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:13:41.084 WAT [13996] LOG:  checkpoint complete: wrote 51 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.601 s, sync=0.014 s, total=5.628 s; sync files=9, longest=0.006 s, average=0.002 s; distance=408 kB, estimate=664 kB; lsn=0/25A4980, redo lsn=0/25A48F0
+2026-03-17 22:18:35.084 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:18:41.353 WAT [13996] LOG:  checkpoint complete: wrote 57 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.237 s, sync=0.012 s, total=6.269 s; sync files=10, longest=0.007 s, average=0.002 s; distance=453 kB, estimate=643 kB; lsn=0/2615F88, redo lsn=0/2615EF8
+2026-03-17 22:23:35.361 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:23:41.865 WAT [13996] LOG:  checkpoint complete: wrote 59 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.486 s, sync=0.006 s, total=6.505 s; sync files=7, longest=0.002 s, average=0.001 s; distance=483 kB, estimate=627 kB; lsn=0/268ED30, redo lsn=0/268ECA0
+2026-03-17 22:24:20.282 WAT [21552] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-17 22:28:35.871 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:28:54.578 WAT [13996] LOG:  checkpoint complete: wrote 169 buffers (1.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=18.629 s, sync=0.065 s, total=18.708 s; sync files=91, longest=0.006 s, average=0.001 s; distance=908 kB, estimate=908 kB; lsn=0/2772118, redo lsn=0/2772088
+2026-03-17 22:33:35.582 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:33:52.636 WAT [13996] LOG:  checkpoint complete: wrote 154 buffers (0.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=16.983 s, sync=0.059 s, total=17.055 s; sync files=84, longest=0.006 s, average=0.001 s; distance=839 kB, estimate=902 kB; lsn=0/2843F88, redo lsn=0/2843EF8
+2026-03-17 22:48:35.666 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:48:56.625 WAT [13996] LOG:  checkpoint complete: wrote 191 buffers (1.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=20.889 s, sync=0.057 s, total=20.959 s; sync files=92, longest=0.006 s, average=0.001 s; distance=1088 kB, estimate=1088 kB; lsn=0/2954060, redo lsn=0/2953FB8
+2026-03-17 22:53:35.641 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:53:45.518 WAT [13996] LOG:  checkpoint complete: wrote 90 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.847 s, sync=0.015 s, total=9.877 s; sync files=11, longest=0.006 s, average=0.002 s; distance=721 kB, estimate=1051 kB; lsn=0/2A08500, redo lsn=0/2A084A8
+2026-03-17 22:58:35.531 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 22:58:45.495 WAT [13996] LOG:  checkpoint complete: wrote 91 buffers (0.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.943 s, sync=0.014 s, total=9.965 s; sync files=7, longest=0.007 s, average=0.002 s; distance=757 kB, estimate=1022 kB; lsn=0/2AC5CC8, redo lsn=0/2AC5C70
+2026-03-17 23:03:35.506 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:03:46.356 WAT [13996] LOG:  checkpoint complete: wrote 99 buffers (0.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=10.823 s, sync=0.011 s, total=10.850 s; sync files=7, longest=0.007 s, average=0.002 s; distance=821 kB, estimate=1002 kB; lsn=0/2B933E0, redo lsn=0/2B93350
+2026-03-17 23:08:35.372 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:08:47.097 WAT [13996] LOG:  checkpoint complete: wrote 107 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=11.706 s, sync=0.008 s, total=11.726 s; sync files=7, longest=0.004 s, average=0.002 s; distance=890 kB, estimate=990 kB; lsn=0/2C71EE0, redo lsn=0/2C71E50
+2026-03-17 23:13:35.108 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:13:48.135 WAT [13996] LOG:  checkpoint complete: wrote 119 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=13.000 s, sync=0.011 s, total=13.028 s; sync files=7, longest=0.007 s, average=0.002 s; distance=964 kB, estimate=988 kB; lsn=0/2D62F90, redo lsn=0/2D62F00
+2026-03-17 23:18:35.143 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:18:49.149 WAT [13996] LOG:  checkpoint complete: wrote 128 buffers (0.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=13.978 s, sync=0.011 s, total=14.006 s; sync files=7, longest=0.007 s, average=0.002 s; distance=1036 kB, estimate=1036 kB; lsn=0/2E66258, redo lsn=0/2E661C8
+2026-03-17 23:23:35.153 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:23:50.495 WAT [13996] LOG:  checkpoint complete: wrote 140 buffers (0.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=15.312 s, sync=0.013 s, total=15.342 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1144 kB, estimate=1144 kB; lsn=0/2F84508, redo lsn=0/2F84478
+2026-03-17 23:28:35.503 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:28:52.171 WAT [13996] LOG:  checkpoint complete: wrote 152 buffers (0.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=16.627 s, sync=0.014 s, total=16.668 s; sync files=11, longest=0.006 s, average=0.002 s; distance=1221 kB, estimate=1221 kB; lsn=0/30B5BE0, redo lsn=0/30B5B50
+2026-03-17 23:33:35.172 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:33:52.483 WAT [13996] LOG:  checkpoint complete: wrote 158 buffers (1.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=17.289 s, sync=0.007 s, total=17.312 s; sync files=8, longest=0.002 s, average=0.001 s; distance=1293 kB, estimate=1293 kB; lsn=0/31F9228, redo lsn=0/31F9198
+2026-03-17 23:38:35.490 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:38:53.998 WAT [13996] LOG:  checkpoint complete: wrote 169 buffers (1.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=18.478 s, sync=0.014 s, total=18.508 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1389 kB, estimate=1389 kB; lsn=0/33547D8, redo lsn=0/3354748
+2026-03-17 23:43:36.001 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:43:55.811 WAT [13996] LOG:  checkpoint complete: wrote 181 buffers (1.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=19.786 s, sync=0.012 s, total=19.810 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1482 kB, estimate=1482 kB; lsn=0/34C70A8, redo lsn=0/34C7018
+2026-03-17 23:48:36.822 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:48:58.040 WAT [13996] LOG:  checkpoint complete: wrote 194 buffers (1.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=21.196 s, sync=0.012 s, total=21.219 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1595 kB, estimate=1595 kB; lsn=0/3655D98, redo lsn=0/3655D08
+2026-03-17 23:53:36.051 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:53:58.391 WAT [13996] LOG:  checkpoint complete: wrote 204 buffers (1.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=22.311 s, sync=0.013 s, total=22.341 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1679 kB, estimate=1679 kB; lsn=0/37F9D10, redo lsn=0/37F9C80
+2026-03-17 23:58:36.396 WAT [13996] LOG:  checkpoint starting: time
+2026-03-17 23:59:00.433 WAT [13996] LOG:  checkpoint complete: wrote 219 buffers (1.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=24.001 s, sync=0.020 s, total=24.038 s; sync files=11, longest=0.007 s, average=0.002 s; distance=1797 kB, estimate=1797 kB; lsn=0/39BB1F8, redo lsn=0/39BB168
+2026-03-18 00:03:36.447 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:04:01.835 WAT [13996] LOG:  checkpoint complete: wrote 232 buffers (1.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=25.360 s, sync=0.013 s, total=25.388 s; sync files=8, longest=0.007 s, average=0.002 s; distance=1908 kB, estimate=1908 kB; lsn=0/3B985E8, redo lsn=0/3B98558
+2026-03-18 00:08:36.843 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:09:03.553 WAT [13996] LOG:  checkpoint complete: wrote 244 buffers (1.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=26.681 s, sync=0.012 s, total=26.710 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2005 kB, estimate=2005 kB; lsn=0/3D8DC58, redo lsn=0/3D8DBC8
+2026-03-18 00:13:36.558 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:14:04.678 WAT [13996] LOG:  checkpoint complete: wrote 257 buffers (1.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=28.092 s, sync=0.013 s, total=28.120 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2114 kB, estimate=2114 kB; lsn=0/3F9E640, redo lsn=0/3F9E5B0
+2026-03-18 00:18:36.690 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:19:06.350 WAT [13996] LOG:  checkpoint complete: wrote 271 buffers (1.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=29.624 s, sync=0.014 s, total=29.661 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2236 kB, estimate=2236 kB; lsn=0/41CD900, redo lsn=0/41CD870
+2026-03-18 00:23:36.366 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:24:07.668 WAT [13996] LOG:  checkpoint complete: wrote 286 buffers (1.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=31.279 s, sync=0.008 s, total=31.303 s; sync files=8, longest=0.002 s, average=0.001 s; distance=2361 kB, estimate=2361 kB; lsn=0/441BE28, redo lsn=0/441BD98
+2026-03-18 00:28:36.672 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:29:10.126 WAT [13996] LOG:  checkpoint complete: wrote 306 buffers (1.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=33.425 s, sync=0.015 s, total=33.455 s; sync files=11, longest=0.007 s, average=0.002 s; distance=2512 kB, estimate=2512 kB; lsn=0/4690040, redo lsn=0/468FF98
+2026-03-18 00:33:36.138 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:34:10.783 WAT [13996] LOG:  checkpoint complete: wrote 317 buffers (1.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=34.622 s, sync=0.013 s, total=34.646 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2611 kB, estimate=2611 kB; lsn=0/491CE68, redo lsn=0/491CDD8
+2026-03-18 00:38:36.793 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:39:13.004 WAT [13996] LOG:  checkpoint complete: wrote 331 buffers (2.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=36.188 s, sync=0.012 s, total=36.212 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2743 kB, estimate=2743 kB; lsn=0/4BCAE30, redo lsn=0/4BCADA0
+2026-03-18 00:43:36.011 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:44:14.114 WAT [13996] LOG:  checkpoint complete: wrote 348 buffers (2.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=38.076 s, sync=0.012 s, total=38.104 s; sync files=8, longest=0.007 s, average=0.002 s; distance=2881 kB, estimate=2881 kB; lsn=0/4E9B588, redo lsn=0/4E9B4F8
+2026-03-18 00:48:36.125 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:49:16.316 WAT [13996] LOG:  checkpoint complete: wrote 366 buffers (2.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=40.111 s, sync=0.013 s, total=40.192 s; sync files=8, longest=0.007 s, average=0.002 s; distance=3028 kB, estimate=3028 kB; lsn=0/5190830, redo lsn=0/51907A0
+2026-03-18 00:53:36.322 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:54:18.314 WAT [13996] LOG:  checkpoint complete: wrote 384 buffers (2.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=41.964 s, sync=0.012 s, total=41.992 s; sync files=8, longest=0.007 s, average=0.002 s; distance=3181 kB, estimate=3181 kB; lsn=0/54ABD18, redo lsn=0/54ABC88
+2026-03-18 00:58:36.326 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 00:59:20.340 WAT [13996] LOG:  checkpoint complete: wrote 402 buffers (2.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=43.989 s, sync=0.014 s, total=44.014 s; sync files=11, longest=0.007 s, average=0.002 s; distance=3323 kB, estimate=3323 kB; lsn=0/57EABF8, redo lsn=0/57EAB68
+2026-03-18 01:03:36.344 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:04:22.432 WAT [13996] LOG:  checkpoint complete: wrote 421 buffers (2.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=46.060 s, sync=0.012 s, total=46.088 s; sync files=8, longest=0.006 s, average=0.002 s; distance=3479 kB, estimate=3479 kB; lsn=0/5B508A8, redo lsn=0/5B50818
+2026-03-18 01:08:36.440 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:09:24.110 WAT [13996] LOG:  checkpoint complete: wrote 436 buffers (2.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=47.640 s, sync=0.013 s, total=47.670 s; sync files=8, longest=0.007 s, average=0.002 s; distance=3616 kB, estimate=3616 kB; lsn=0/5ED8A70, redo lsn=0/5ED89E0
+2026-03-18 01:13:36.113 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:14:25.798 WAT [13996] LOG:  checkpoint complete: wrote 454 buffers (2.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=49.649 s, sync=0.013 s, total=49.685 s; sync files=8, longest=0.007 s, average=0.002 s; distance=3774 kB, estimate=3774 kB; lsn=0/6288360, redo lsn=0/62882D0
+2026-03-18 01:18:36.803 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:19:28.642 WAT [13996] LOG:  checkpoint complete: wrote 475 buffers (2.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=51.811 s, sync=0.012 s, total=51.840 s; sync files=8, longest=0.007 s, average=0.002 s; distance=3936 kB, estimate=3936 kB; lsn=0/66606D0, redo lsn=0/6660640
+2026-03-18 01:23:36.648 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:24:30.868 WAT [13996] LOG:  checkpoint complete: wrote 497 buffers (3.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=54.192 s, sync=0.013 s, total=54.221 s; sync files=8, longest=0.007 s, average=0.002 s; distance=4118 kB, estimate=4118 kB; lsn=0/6A660B8, redo lsn=0/6A66028
+2026-03-18 01:28:36.874 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:29:33.465 WAT [13996] LOG:  checkpoint complete: wrote 518 buffers (3.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=56.562 s, sync=0.014 s, total=56.592 s; sync files=11, longest=0.007 s, average=0.002 s; distance=4283 kB, estimate=4283 kB; lsn=0/6E94E00, redo lsn=0/6E94D70
+2026-03-18 01:33:36.473 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:34:34.873 WAT [13996] LOG:  checkpoint complete: wrote 534 buffers (3.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=58.369 s, sync=0.012 s, total=58.400 s; sync files=8, longest=0.007 s, average=0.002 s; distance=4443 kB, estimate=4443 kB; lsn=0/72EBB28, redo lsn=0/72EBA98
+2026-03-18 01:38:36.884 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:39:37.481 WAT [13996] LOG:  checkpoint complete: wrote 555 buffers (3.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=60.571 s, sync=0.011 s, total=60.597 s; sync files=8, longest=0.007 s, average=0.002 s; distance=4619 kB, estimate=4619 kB; lsn=0/776EAB8, redo lsn=0/776EA28
+2026-03-18 01:43:36.483 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:44:39.773 WAT [13996] LOG:  checkpoint complete: wrote 579 buffers (3.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=63.264 s, sync=0.012 s, total=63.291 s; sync files=8, longest=0.007 s, average=0.002 s; distance=4815 kB, estimate=4815 kB; lsn=0/7C22800, redo lsn=0/7C22770
+2026-03-18 01:48:36.787 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:49:42.167 WAT [13996] LOG:  checkpoint complete: wrote 599 buffers (3.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=65.347 s, sync=0.013 s, total=65.380 s; sync files=8, longest=0.007 s, average=0.002 s; distance=4981 kB, estimate=4981 kB; lsn=0/80FFE10, redo lsn=0/80FFD80
+2026-03-18 01:53:36.177 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:54:44.155 WAT [13996] LOG:  checkpoint complete: wrote 621 buffers (3.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=67.949 s, sync=0.013 s, total=67.979 s; sync files=8, longest=0.007 s, average=0.002 s; distance=5166 kB, estimate=5166 kB; lsn=0/860B718, redo lsn=0/860B688
+2026-03-18 01:58:36.165 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 01:59:47.127 WAT [13996] LOG:  checkpoint complete: wrote 649 buffers (4.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=70.936 s, sync=0.010 s, total=70.963 s; sync files=11, longest=0.002 s, average=0.001 s; distance=5386 kB, estimate=5386 kB; lsn=0/8B4E180, redo lsn=0/8B4E0F0
+2026-03-18 02:03:36.129 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:04:50.041 WAT [13996] LOG:  checkpoint complete: wrote 676 buffers (4.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=73.883 s, sync=0.011 s, total=73.913 s; sync files=16, longest=0.002 s, average=0.001 s; distance=5576 kB, estimate=5576 kB; lsn=0/90C02E0, redo lsn=0/90C0250
+2026-03-18 02:08:36.050 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:09:51.808 WAT [13996] LOG:  checkpoint complete: wrote 693 buffers (4.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=75.729 s, sync=0.013 s, total=75.758 s; sync files=8, longest=0.007 s, average=0.002 s; distance=5764 kB, estimate=5764 kB; lsn=0/9661568, redo lsn=0/96614D8
+2026-03-18 02:13:36.823 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:14:54.886 WAT [13996] LOG:  checkpoint complete: wrote 716 buffers (4.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=78.040 s, sync=0.013 s, total=78.064 s; sync files=8, longest=0.007 s, average=0.002 s; distance=5949 kB, estimate=5949 kB; lsn=0/9C30BB0, redo lsn=0/9C30B20
+2026-03-18 02:18:36.895 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:19:57.752 WAT [13996] LOG:  checkpoint complete: wrote 741 buffers (4.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=80.826 s, sync=0.013 s, total=80.858 s; sync files=8, longest=0.007 s, average=0.002 s; distance=6169 kB, estimate=6169 kB; lsn=0/A2372B0, redo lsn=0/A237220
+2026-03-18 02:23:36.758 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:25:00.120 WAT [13996] LOG:  checkpoint complete: wrote 764 buffers (4.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=83.341 s, sync=0.011 s, total=83.363 s; sync files=8, longest=0.007 s, average=0.002 s; distance=6361 kB, estimate=6361 kB; lsn=0/A86D938, redo lsn=0/A86D8A8
+2026-03-18 02:28:36.130 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:30:02.756 WAT [13996] LOG:  checkpoint complete: wrote 792 buffers (4.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=86.597 s, sync=0.013 s, total=86.626 s; sync files=11, longest=0.008 s, average=0.002 s; distance=6586 kB, estimate=6586 kB; lsn=0/B563690, redo lsn=0/AEDC3B0
+2026-03-18 02:33:36.760 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:35:07.432 WAT [13996] LOG:  checkpoint complete: wrote 831 buffers (5.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=90.633 s, sync=0.020 s, total=90.672 s; sync files=18, longest=0.007 s, average=0.002 s; distance=6866 kB, estimate=6866 kB; lsn=0/BC41870, redo lsn=0/B590ED8
+2026-03-18 02:38:36.439 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:40:08.985 WAT [13996] LOG:  checkpoint complete: wrote 847 buffers (5.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=92.516 s, sync=0.014 s, total=92.546 s; sync files=10, longest=0.007 s, average=0.002 s; distance=7029 kB, estimate=7029 kB; lsn=0/C354A98, redo lsn=0/BC6E628
+2026-03-18 02:43:36.993 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:45:11.853 WAT [13996] LOG:  checkpoint complete: wrote 870 buffers (5.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=94.824 s, sync=0.015 s, total=94.861 s; sync files=8, longest=0.007 s, average=0.002 s; distance=7244 kB, estimate=7244 kB; lsn=0/CA9A928, redo lsn=0/C3818D0
+2026-03-18 02:48:36.866 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:50:14.594 WAT [13996] LOG:  checkpoint complete: wrote 896 buffers (5.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=97.702 s, sync=0.010 s, total=97.728 s; sync files=8, longest=0.004 s, average=0.002 s; distance=7454 kB, estimate=7454 kB; lsn=0/D21E250, redo lsn=0/CAC92B0
+2026-03-18 02:53:36.596 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 02:55:17.408 WAT [13996] LOG:  checkpoint complete: wrote 924 buffers (5.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=100.778 s, sync=0.013 s, total=100.813 s; sync files=8, longest=0.007 s, average=0.002 s; distance=7699 kB, estimate=7699 kB; lsn=0/D9DB988, redo lsn=0/D24E280
+2026-03-18 02:58:36.416 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:00:20.556 WAT [13996] LOG:  checkpoint complete: wrote 953 buffers (5.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=104.108 s, sync=0.015 s, total=104.140 s; sync files=13, longest=0.007 s, average=0.002 s; distance=7930 kB, estimate=7930 kB; lsn=0/E1DF3E0, redo lsn=0/DA0CBD0
+2026-03-18 03:03:36.556 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:05:24.623 WAT [13996] LOG:  checkpoint complete: wrote 990 buffers (6.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=108.031 s, sync=0.018 s, total=108.068 s; sync files=17, longest=0.007 s, average=0.002 s; distance=8210 kB, estimate=8210 kB; lsn=0/EA166E8, redo lsn=0/E211508
+2026-03-18 03:08:36.625 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:10:26.962 WAT [13996] LOG:  checkpoint complete: wrote 1011 buffers (6.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=110.309 s, sync=0.014 s, total=110.337 s; sync files=8, longest=0.008 s, average=0.002 s; distance=8415 kB, estimate=8415 kB; lsn=0/F283850, redo lsn=0/EA49250
+2026-03-18 03:13:36.972 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:15:30.310 WAT [13996] LOG:  checkpoint complete: wrote 1036 buffers (6.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=113.311 s, sync=0.011 s, total=113.339 s; sync files=8, longest=0.007 s, average=0.002 s; distance=8636 kB, estimate=8636 kB; lsn=0/FB30990, redo lsn=0/F2B8520
+2026-03-18 03:18:36.311 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:20:32.819 WAT [13996] LOG:  checkpoint complete: wrote 1066 buffers (6.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=116.479 s, sync=0.012 s, total=116.508 s; sync files=8, longest=0.008 s, average=0.002 s; distance=8884 kB, estimate=8884 kB; lsn=0/1041EC48, redo lsn=0/FB658A0
+2026-03-18 03:23:36.821 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:25:45.499 WAT [13996] LOG:  checkpoint complete: wrote 1098 buffers (6.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=128.612 s, sync=0.026 s, total=128.678 s; sync files=8, longest=0.009 s, average=0.004 s; distance=9151 kB, estimate=9151 kB; lsn=0/10D4C7C0, redo lsn=0/104557F8
+2026-03-18 03:28:36.513 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:30:37.879 WAT [13996] LOG:  checkpoint complete: wrote 1130 buffers (6.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=121.210 s, sync=0.138 s, total=121.367 s; sync files=11, longest=0.033 s, average=0.013 s; distance=9403 kB, estimate=9403 kB; lsn=0/116BBA68, redo lsn=0/10D846F0
+2026-03-18 03:33:36.893 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:35:40.625 WAT [13996] LOG:  checkpoint complete: wrote 1160 buffers (7.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=123.702 s, sync=0.012 s, total=123.733 s; sync files=8, longest=0.007 s, average=0.002 s; distance=9665 kB, estimate=9665 kB; lsn=0/12066710, redo lsn=0/116F4BF0
+2026-03-18 03:38:36.628 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:40:46.424 WAT [13996] LOG:  checkpoint complete: wrote 1188 buffers (7.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=129.772 s, sync=0.008 s, total=129.796 s; sync files=8, longest=0.004 s, average=0.001 s; distance=9908 kB, estimate=9908 kB; lsn=0/12A55AA0, redo lsn=0/120A1F78
+2026-03-18 03:43:36.435 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:45:49.586 WAT [13996] LOG:  checkpoint complete: wrote 1219 buffers (7.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=133.111 s, sync=0.008 s, total=133.152 s; sync files=8, longest=0.003 s, average=0.001 s; distance=10174 kB, estimate=10174 kB; lsn=0/1348A9D8, redo lsn=0/12A91B48
+2026-03-18 03:48:36.590 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 03:50:52.471 WAT [13996] LOG:  checkpoint complete: wrote 1255 buffers (7.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=135.849 s, sync=0.013 s, total=135.881 s; sync files=8, longest=0.008 s, average=0.002 s; distance=10460 kB, estimate=10460 kB; lsn=0/13F3D958, redo lsn=0/134C8B90
+2026-03-18 03:58:36.482 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:00:58.760 WAT [13996] LOG:  checkpoint complete: wrote 1317 buffers (8.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=142.249 s, sync=0.012 s, total=142.279 s; sync files=8, longest=0.003 s, average=0.002 s; distance=16493 kB, estimate=16493 kB; lsn=0/14FE1618, redo lsn=0/144E4230
+2026-03-18 04:08:36.779 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:11:07.091 WAT [13996] LOG:  checkpoint complete: wrote 1390 buffers (8.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=150.264 s, sync=0.015 s, total=150.312 s; sync files=11, longest=0.007 s, average=0.002 s; distance=17375 kB, estimate=17375 kB; lsn=0/161641E8, redo lsn=0/155DBFF0
+2026-03-18 04:18:36.109 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:21:13.512 WAT [13996] LOG:  checkpoint complete: wrote 1456 buffers (8.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=157.372 s, sync=0.013 s, total=157.403 s; sync files=8, longest=0.007 s, average=0.002 s; distance=18233 kB, estimate=18233 kB; lsn=0/173C4AB8, redo lsn=0/167AA570
+2026-03-18 04:28:36.524 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:31:22.240 WAT [13996] LOG:  checkpoint complete: wrote 1527 buffers (9.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=165.676 s, sync=0.016 s, total=165.717 s; sync files=8, longest=0.009 s, average=0.002 s; distance=19128 kB, estimate=19128 kB; lsn=0/1870C120, redo lsn=0/17A58968
+2026-03-18 04:38:36.246 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:41:30.937 WAT [13996] LOG:  checkpoint complete: wrote 1602 buffers (9.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=174.658 s, sync=0.011 s, total=174.692 s; sync files=11, longest=0.003 s, average=0.001 s; distance=20059 kB, estimate=20059 kB; lsn=0/19B38770, redo lsn=0/18DEF5B0
+2026-03-18 04:48:36.956 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 04:51:38.038 WAT [13996] LOG:  checkpoint complete: wrote 1673 buffers (10.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=181.038 s, sync=0.016 s, total=181.082 s; sync files=8, longest=0.008 s, average=0.002 s; distance=20982 kB, estimate=20982 kB; lsn=0/1B052E80, redo lsn=0/1A26D068
+2026-03-18 04:58:36.052 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:01:43.681 WAT [13996] LOG:  checkpoint complete: wrote 1746 buffers (10.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=187.588 s, sync=0.013 s, total=187.630 s; sync files=8, longest=0.008 s, average=0.002 s; distance=21926 kB, estimate=21926 kB; lsn=0/1C660ED8, redo lsn=0/1B7D6878
+2026-03-18 05:08:36.710 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:12:02.821 WAT [13996] LOG:  checkpoint complete: wrote 1829 buffers (11.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=206.052 s, sync=0.017 s, total=206.110 s; sync files=11, longest=0.009 s, average=0.002 s; distance=22939 kB, estimate=22939 kB; lsn=0/1DD67C70, redo lsn=0/1CE3D640
+2026-03-18 05:18:36.838 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:22:02.767 WAT [13996] LOG:  checkpoint complete: wrote 1906 buffers (11.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=205.868 s, sync=0.014 s, total=205.929 s; sync files=8, longest=0.004 s, average=0.002 s; distance=23929 kB, estimate=23929 kB; lsn=0/1F56D7F0, redo lsn=0/1E59BA58
+2026-03-18 05:25:28.308 WAT [17336] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:28:37.145 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:32:43.157 WAT [13996] LOG:  checkpoint complete: wrote 1987 buffers (12.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=245.894 s, sync=0.010 s, total=246.166 s; sync files=8, longest=0.003 s, average=0.002 s; distance=24953 kB, estimate=24953 kB; lsn=0/1FDFA2D0, redo lsn=0/1FDFA240
+2026-03-18 05:38:36.183 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:38:42.217 WAT [13996] LOG:  checkpoint complete: wrote 50 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.974 s, sync=0.036 s, total=6.035 s; sync files=34, longest=0.002 s, average=0.002 s; distance=318 kB, estimate=22490 kB; lsn=0/1FE49E28, redo lsn=0/1FE49DD0
+2026-03-18 05:43:36.232 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:47:35.734 WAT [13996] LOG:  checkpoint complete: wrote 2173 buffers (13.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=239.386 s, sync=0.096 s, total=239.502 s; sync files=113, longest=0.006 s, average=0.001 s; distance=17411 kB, estimate=21982 kB; lsn=0/228EFB40, redo lsn=0/20F4AC60
+2026-03-18 05:52:45.858 WAT [19892] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:52:54.094 WAT [17376] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:53:05.784 WAT [24460] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:53:11.289 WAT [16544] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:53:22.239 WAT [18332] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:53:36.762 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 05:54:10.562 WAT [16616] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:54:20.673 WAT [19652] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:54:33.050 WAT [13536] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 05:58:06.025 WAT [13996] LOG:  checkpoint complete: wrote 3183 buffers (19.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.231 s, sync=0.012 s, total=269.264 s; sync files=9, longest=0.007 s, average=0.002 s; distance=44734 kB, estimate=44734 kB; lsn=0/255A7F48, redo lsn=0/23AFA770
+2026-03-18 06:00:51.940 WAT [13996] LOG:  checkpoint starting: immediate force wait
+2026-03-18 06:00:52.130 WAT [13996] LOG:  checkpoint complete: wrote 1750 buffers (10.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.076 s, sync=0.094 s, total=0.190 s; sync files=46, longest=0.048 s, average=0.003 s; distance=32259 kB, estimate=43487 kB; lsn=0/25A7B6D8, redo lsn=0/25A7B680
+2026-03-18 06:00:53.704 WAT [13996] LOG:  checkpoint starting: immediate force wait
+2026-03-18 06:00:53.743 WAT [13996] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.007 s, sync=0.011 s, total=0.040 s; sync files=11, longest=0.002 s, average=0.001 s; distance=5951 kB, estimate=39733 kB; lsn=0/2604B450, redo lsn=0/2604B3F8
+2026-03-18 06:05:09.587 WAT [24024] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:05:09.587 WAT [17768] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:05:09.589 WAT [17940] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:05:09.590 WAT [24416] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:05:10.718 WAT [18484] LOG:  could not send data to client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:05:10.718 WAT [18484] STATEMENT:  INSERT INTO "public"."PlatformSettings" ("id","key","value","description") VALUES ($1,$2,$3,$4) ON CONFLICT ("key") DO UPDATE SET "value" = $5, "description" = $6 WHERE ("public"."PlatformSettings"."key" = $7 AND 1=1) RETURNING "public"."PlatformSettings"."id", "public"."PlatformSettings"."key", "public"."PlatformSettings"."value", "public"."PlatformSettings"."description"
+2026-03-18 06:05:10.732 WAT [18484] FATAL:  connection to client lost
+2026-03-18 06:05:53.759 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 06:10:05.447 WAT [13996] LOG:  checkpoint complete: wrote 2300 buffers (14.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=251.596 s, sync=0.072 s, total=251.689 s; sync files=106, longest=0.006 s, average=0.001 s; distance=18617 kB, estimate=37622 kB; lsn=0/2730E148, redo lsn=0/27279A08
+2026-03-18 06:10:53.459 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 06:11:03.401 WAT [4768] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 06:13:13.737 WAT [13996] LOG:  checkpoint complete: wrote 1277 buffers (7.8%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=140.192 s, sync=0.071 s, total=140.278 s; sync files=113, longest=0.007 s, average=0.001 s; distance=19035 kB, estimate=35763 kB; lsn=0/28523EA8, redo lsn=0/285108A0
+2026-03-18 07:50:53.870 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 07:55:02.166 WAT [13996] LOG:  checkpoint complete: wrote 2244 buffers (13.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=248.263 s, sync=0.015 s, total=248.297 s; sync files=14, longest=0.006 s, average=0.001 s; distance=18660 kB, estimate=34053 kB; lsn=0/29771820, redo lsn=0/29749B60
+2026-03-18 07:55:53.174 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 07:59:58.292 WAT [13996] LOG:  checkpoint complete: wrote 2273 buffers (13.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=245.082 s, sync=0.012 s, total=245.118 s; sync files=8, longest=0.007 s, average=0.002 s; distance=18831 kB, estimate=32531 kB; lsn=0/2B2F9F08, redo lsn=0/2A9ADAC8
+2026-03-18 08:00:53.306 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 08:05:06.342 WAT [13996] LOG:  checkpoint complete: wrote 2337 buffers (14.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=252.984 s, sync=0.027 s, total=253.037 s; sync files=17, longest=0.007 s, average=0.002 s; distance=19524 kB, estimate=31230 kB; lsn=0/2D020068, redo lsn=0/2BCBEAF0
+2026-03-18 08:05:53.355 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 08:10:08.201 WAT [13996] LOG:  checkpoint complete: wrote 2372 buffers (14.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 1 removed, 1 recycled; write=254.812 s, sync=0.012 s, total=254.847 s; sync files=8, longest=0.006 s, average=0.002 s; distance=19845 kB, estimate=30091 kB; lsn=0/2E3E1688, redo lsn=0/2D020140
+2026-03-18 09:45:54.009 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 09:50:24.117 WAT [13996] LOG:  checkpoint complete: wrote 2527 buffers (15.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=270.075 s, sync=0.014 s, total=270.108 s; sync files=11, longest=0.008 s, average=0.002 s; distance=42458 kB, estimate=42458 kB; lsn=0/30E6A9F0, redo lsn=0/2F996BD0
+2026-03-18 09:55:54.138 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 09:58:12.641 WAT [25512] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 10:00:24.082 WAT [13996] LOG:  checkpoint complete: wrote 2606 buffers (15.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.912 s, sync=0.011 s, total=269.945 s; sync files=8, longest=0.007 s, average=0.002 s; distance=32786 kB, estimate=41491 kB; lsn=0/32F371D8, redo lsn=0/3199B570
+2026-03-18 10:05:54.100 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 10:10:24.066 WAT [13996] LOG:  checkpoint complete: wrote 2706 buffers (16.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.928 s, sync=0.012 s, total=269.966 s; sync files=14, longest=0.002 s, average=0.001 s; distance=33694 kB, estimate=40711 kB; lsn=0/353176B0, redo lsn=0/33A830E8
+2026-03-18 10:15:54.081 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 10:20:24.057 WAT [13996] LOG:  checkpoint complete: wrote 2807 buffers (17.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.933 s, sync=0.021 s, total=269.976 s; sync files=14, longest=0.009 s, average=0.002 s; distance=37142 kB, estimate=40354 kB; lsn=0/37837098, redo lsn=0/35EC8948
+2026-03-18 10:22:01.262 WAT [13652] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 10:22:05.099 WAT [24800] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 10:25:54.069 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 10:30:24.139 WAT [13996] LOG:  checkpoint complete: wrote 2913 buffers (17.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=270.006 s, sync=0.023 s, total=270.071 s; sync files=13, longest=0.006 s, average=0.002 s; distance=38796 kB, estimate=40199 kB; lsn=0/39CC0EF8, redo lsn=0/384ABD38
+2026-03-18 10:35:54.162 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 10:40:24.069 WAT [13996] LOG:  checkpoint complete: wrote 3009 buffers (18.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.872 s, sync=0.014 s, total=269.908 s; sync files=14, longest=0.003 s, average=0.001 s; distance=37480 kB, estimate=39927 kB; lsn=0/3C49F338, redo lsn=0/3A945FB0
+2026-03-18 10:45:54.092 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 10:50:24.114 WAT [13996] LOG:  checkpoint complete: wrote 3117 buffers (19.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.512 s, sync=0.031 s, total=270.023 s; sync files=14, longest=0.010 s, average=0.003 s; distance=41671 kB, estimate=41671 kB; lsn=0/3EBC0E90, redo lsn=0/3D1F7E28
+2026-03-18 10:55:54.129 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:00:24.119 WAT [13996] LOG:  checkpoint complete: wrote 3226 buffers (19.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.949 s, sync=0.020 s, total=269.991 s; sync files=17, longest=0.006 s, average=0.002 s; distance=40573 kB, estimate=41561 kB; lsn=0/4143CE70, redo lsn=0/3F997310
+2026-03-18 11:05:54.134 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:10:24.232 WAT [13996] LOG:  checkpoint complete: wrote 3325 buffers (20.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.938 s, sync=0.100 s, total=270.099 s; sync files=8, longest=0.033 s, average=0.013 s; distance=41474 kB, estimate=41553 kB; lsn=0/44058D08, redo lsn=0/42217B68
+2026-03-18 11:13:17.666 WAT [288] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 11:15:54.255 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:20:24.102 WAT [13996] LOG:  checkpoint complete: wrote 3448 buffers (21.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.801 s, sync=0.024 s, total=269.848 s; sync files=20, longest=0.007 s, average=0.002 s; distance=45714 kB, estimate=45714 kB; lsn=0/46DF99C8, redo lsn=0/44EBC490
+2026-03-18 11:25:54.122 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:30:24.074 WAT [13996] LOG:  checkpoint complete: wrote 3554 buffers (21.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.905 s, sync=0.013 s, total=269.952 s; sync files=11, longest=0.005 s, average=0.002 s; distance=47612 kB, estimate=47612 kB; lsn=0/49AA29F8, redo lsn=0/47D3B5F0
+2026-03-18 11:35:54.092 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:40:24.118 WAT [13996] LOG:  checkpoint complete: wrote 3666 buffers (22.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.982 s, sync=0.013 s, total=270.027 s; sync files=8, longest=0.007 s, average=0.002 s; distance=46217 kB, estimate=47472 kB; lsn=0/4C8BDE08, redo lsn=0/4AA5DCC0
+2026-03-18 11:45:54.126 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 11:50:24.067 WAT [13996] LOG:  checkpoint complete: wrote 3784 buffers (23.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.898 s, sync=0.013 s, total=269.942 s; sync files=8, longest=0.007 s, average=0.002 s; distance=47243 kB, estimate=47449 kB; lsn=0/4FB048F8, redo lsn=0/4D880950
+2026-03-18 11:55:54.094 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:00:24.063 WAT [13996] LOG:  checkpoint complete: wrote 3915 buffers (23.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.905 s, sync=0.032 s, total=269.970 s; sync files=18, longest=0.008 s, average=0.002 s; distance=52016 kB, estimate=52016 kB; lsn=0/52E3E790, redo lsn=0/50B4CA80
+2026-03-18 12:00:54.078 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:05:24.114 WAT [13996] LOG:  checkpoint complete: wrote 3901 buffers (23.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.994 s, sync=0.020 s, total=270.036 s; sync files=12, longest=0.008 s, average=0.002 s; distance=35784 kB, estimate=50393 kB; lsn=0/54F8D268, redo lsn=0/52E3EB48
+2026-03-18 12:10:54.133 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:15:24.117 WAT [13996] LOG:  checkpoint complete: wrote 4118 buffers (25.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.937 s, sync=0.017 s, total=269.985 s; sync files=14, longest=0.006 s, average=0.002 s; distance=52224 kB, estimate=52224 kB; lsn=0/583E7258, redo lsn=0/5613EEA8
+2026-03-18 12:20:54.148 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:21:23.316 WAT [13712] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-18 12:25:24.199 WAT [13996] LOG:  checkpoint complete: wrote 4209 buffers (25.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.987 s, sync=0.034 s, total=270.052 s; sync files=18, longest=0.008 s, average=0.002 s; distance=53529 kB, estimate=53529 kB; lsn=0/5B88C8C8, redo lsn=0/59585438
+2026-03-18 12:25:54.213 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:30:24.097 WAT [13996] LOG:  checkpoint complete: wrote 4282 buffers (26.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.837 s, sync=0.015 s, total=269.885 s; sync files=10, longest=0.008 s, average=0.002 s; distance=35890 kB, estimate=51765 kB; lsn=0/5DEF1BA8, redo lsn=0/5B891F00
+2026-03-18 12:35:54.119 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:40:24.171 WAT [13996] LOG:  checkpoint complete: wrote 4440 buffers (27.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.958 s, sync=0.035 s, total=270.052 s; sync files=14, longest=0.009 s, average=0.003 s; distance=59373 kB, estimate=59373 kB; lsn=0/6165A9F8, redo lsn=0/5F28D668
+2026-03-18 12:45:54.180 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:50:24.167 WAT [13996] LOG:  checkpoint complete: wrote 4551 buffers (27.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.908 s, sync=0.041 s, total=269.987 s; sync files=14, longest=0.009 s, average=0.003 s; distance=56759 kB, estimate=59112 kB; lsn=0/63F8BB38, redo lsn=0/629FB5B0
+2026-03-18 12:50:54.171 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 12:55:24.078 WAT [13996] LOG:  checkpoint complete: wrote 4604 buffers (28.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=268.089 s, sync=0.018 s, total=269.907 s; sync files=8, longest=0.011 s, average=0.003 s; distance=41750 kB, estimate=57376 kB; lsn=0/678F9660, redo lsn=0/652C0EA0
+2026-03-18 13:00:54.100 WAT [13996] LOG:  checkpoint starting: time
+2026-03-18 13:05:24.316 WAT [13996] LOG:  checkpoint complete: wrote 4773 buffers (29.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.986 s, sync=0.205 s, total=270.217 s; sync files=11, longest=0.198 s, average=0.019 s; distance=60771 kB, estimate=60771 kB; lsn=0/68E19BF8, redo lsn=0/68E19B68
+2026-03-21 00:39:17.320 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:40:17.426 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:41:17.437 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:42:17.452 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:43:17.463 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:44:17.472 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:45:17.495 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:46:17.501 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-03-21 00:47:17.623 WAT [19080] WARNING:  autovacuum worker took too long to start; canceled
+2026-05-19 16:07:41.501 WAT [4268] LOG:  starting PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35222, 64-bit
+2026-05-19 16:07:41.502 WAT [4268] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-05-19 16:07:41.653 WAT [4092] LOG:  database system was interrupted; last known up at 2026-03-18 13:05:24 WAT
+2026-05-19 16:07:52.654 WAT [4092] LOG:  could not open file "./postgres.log": sharing violation
+2026-05-19 16:07:52.654 WAT [4092] DETAIL:  Continuing to retry for 30 seconds.
+2026-05-19 16:07:52.654 WAT [4092] HINT:  You might have antivirus, backup, or similar software interfering with the database system.
+2026-05-19 16:08:19.852 WAT [4092] LOG:  syncing data directory (fsync), elapsed time: 38.19 s, current path: ./postgresql.auto.conf
+2026-05-19 16:08:19.864 WAT [4092] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-05-19 16:08:19.885 WAT [4092] LOG:  redo starts at 0/68E19B68
+2026-05-19 16:08:19.885 WAT [4092] LOG:  invalid record length at 0/68E19CA8: expected at least 24, got 0
+2026-05-19 16:08:19.886 WAT [4092] LOG:  redo done at 0/68E19C70 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-05-19 16:08:19.913 WAT [20312] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-05-19 16:08:19.951 WAT [20312] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.008 s, total=0.042 s; sync files=2, longest=0.006 s, average=0.004 s; distance=0 kB, estimate=0 kB; lsn=0/68E19CA8, redo lsn=0/68E19CA8
+2026-05-19 16:08:19.981 WAT [4268] LOG:  database system is ready to accept connections
+2026-05-19 16:13:19.954 WAT [20312] LOG:  checkpoint starting: time
+2026-05-19 16:17:49.042 WAT [20312] LOG:  checkpoint complete: wrote 4818 buffers (29.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.029 s, sync=0.019 s, total=269.088 s; sync files=14, longest=0.008 s, average=0.002 s; distance=40255 kB, estimate=40255 kB; lsn=0/6DD4A9B8, redo lsn=0/6B569BE8
+2026-05-19 16:18:19.049 WAT [20312] LOG:  checkpoint starting: time
+2026-05-19 16:18:44.601 WAT [5656] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-19 16:22:49.066 WAT [20312] LOG:  checkpoint complete: wrote 3384 buffers (20.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.949 s, sync=0.033 s, total=270.017 s; sync files=26, longest=0.009 s, average=0.002 s; distance=40836 kB, estimate=40836 kB; lsn=0/6DD4AE38, redo lsn=0/6DD4ADA8
+2026-05-19 16:33:19.092 WAT [20312] LOG:  checkpoint starting: time
+2026-05-19 16:33:21.541 WAT [20312] LOG:  checkpoint complete: wrote 22 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.403 s, sync=0.016 s, total=2.449 s; sync files=22, longest=0.002 s, average=0.001 s; distance=100 kB, estimate=36762 kB; lsn=0/6DD640B0, redo lsn=0/6DD64058
+2026-05-19 16:38:19.554 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:09:31.711 WAT [20312] LOG:  checkpoint complete: wrote 4968 buffers (30.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=52271.699 s, sync=0.397 s, total=52272.158 s; sync files=26, longest=0.116 s, average=0.016 s; distance=41471 kB, estimate=41471 kB; lsn=0/705F94B8, redo lsn=0/705E3EE0
+2026-05-20 07:09:31.712 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:09:35.123 WAT [20312] LOG:  checkpoint complete: wrote 23 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.241 s, sync=0.045 s, total=3.412 s; sync files=17, longest=0.016 s, average=0.003 s; distance=85 kB, estimate=37333 kB; lsn=0/70612990, redo lsn=0/705F95E0
+2026-05-20 07:13:15.672 WAT [25968] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.673 WAT [4128] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.752 WAT [3444] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.752 WAT [300] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.755 WAT [24308] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.756 WAT [5724] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:13:15.758 WAT [4304] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-05-20 07:14:31.139 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:19:01.081 WAT [20312] LOG:  checkpoint complete: wrote 7591 buffers (46.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.880 s, sync=0.032 s, total=269.943 s; sync files=25, longest=0.008 s, average=0.002 s; distance=64194 kB, estimate=64194 kB; lsn=0/744BF778, redo lsn=0/744A9E58
+2026-05-20 07:19:31.096 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:19:33.468 WAT [20312] LOG:  checkpoint complete: wrote 20 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.303 s, sync=0.020 s, total=2.372 s; sync files=16, longest=0.003 s, average=0.002 s; distance=88 kB, estimate=57783 kB; lsn=0/744BFF20, redo lsn=0/744BFEC8
+2026-05-20 07:24:31.474 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:29:01.096 WAT [20312] LOG:  checkpoint complete: wrote 2640 buffers (16.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.569 s, sync=0.018 s, total=269.622 s; sync files=19, longest=0.006 s, average=0.001 s; distance=43161 kB, estimate=56321 kB; lsn=0/7998B8C8, redo lsn=0/76EE63D0
+2026-05-20 07:34:31.106 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:39:01.076 WAT [20312] LOG:  checkpoint complete: wrote 5299 buffers (32.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.902 s, sync=0.046 s, total=269.970 s; sync files=18, longest=0.029 s, average=0.003 s; distance=66893 kB, estimate=66893 kB; lsn=0/7DC00DE0, redo lsn=0/7B039948
+2026-05-20 07:44:31.089 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:49:01.121 WAT [20312] LOG:  checkpoint complete: wrote 5442 buffers (33.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.988 s, sync=0.020 s, total=270.032 s; sync files=19, longest=0.008 s, average=0.002 s; distance=68689 kB, estimate=68689 kB; lsn=0/8202A1C0, redo lsn=0/7F34DFC0
+2026-05-20 07:54:31.127 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 07:59:01.077 WAT [20312] LOG:  checkpoint complete: wrote 5579 buffers (34.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.867 s, sync=0.018 s, total=269.950 s; sync files=14, longest=0.007 s, average=0.002 s; distance=70437 kB, estimate=70437 kB; lsn=0/866308D0, redo lsn=0/83817758
+2026-05-20 07:59:31.088 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:03:09.165 WAT [20312] LOG:  checkpoint complete: wrote 1991 buffers (12.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=218.039 s, sync=0.015 s, total=218.078 s; sync files=17, longest=0.006 s, average=0.001 s; distance=47213 kB, estimate=68115 kB; lsn=0/894EDF90, redo lsn=0/86632D10
+2026-05-20 08:04:31.173 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:09:01.096 WAT [20312] LOG:  checkpoint complete: wrote 4564 buffers (27.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=269.883 s, sync=0.014 s, total=269.923 s; sync files=19, longest=0.002 s, average=0.001 s; distance=47855 kB, estimate=66089 kB; lsn=0/8C4246B8, redo lsn=0/894EEB70
+2026-05-20 08:14:31.109 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:19:01.058 WAT [20312] LOG:  checkpoint complete: wrote 5872 buffers (35.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 4 recycled; write=269.906 s, sync=0.018 s, total=269.950 s; sync files=15, longest=0.008 s, average=0.002 s; distance=74103 kB, estimate=74103 kB; lsn=0/90DBE168, redo lsn=0/8DD4C9C0
+2026-05-20 08:24:31.072 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:29:01.046 WAT [20312] LOG:  checkpoint complete: wrote 6023 buffers (36.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.924 s, sync=0.019 s, total=269.975 s; sync files=17, longest=0.006 s, average=0.002 s; distance=75970 kB, estimate=75970 kB; lsn=0/959165A8, redo lsn=0/9277D228
+2026-05-20 08:34:31.058 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:39:01.097 WAT [20312] LOG:  checkpoint complete: wrote 6161 buffers (37.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.969 s, sync=0.024 s, total=270.039 s; sync files=14, longest=0.010 s, average=0.002 s; distance=77829 kB, estimate=77829 kB; lsn=0/9A64F1D8, redo lsn=0/9737E6C8
+2026-05-20 08:44:31.120 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:49:01.100 WAT [20312] LOG:  checkpoint complete: wrote 6304 buffers (38.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.887 s, sync=0.017 s, total=269.981 s; sync files=8, longest=0.010 s, average=0.003 s; distance=79699 kB, estimate=79699 kB; lsn=0/9F564740, redo lsn=0/9C1534B0
+2026-05-20 08:54:31.127 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 08:59:01.149 WAT [20312] LOG:  checkpoint complete: wrote 6460 buffers (39.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.951 s, sync=0.019 s, total=270.023 s; sync files=11, longest=0.010 s, average=0.002 s; distance=81642 kB, estimate=81642 kB; lsn=0/A465F668, redo lsn=0/A110E078
+2026-05-20 09:04:31.159 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:09:01.107 WAT [20312] LOG:  checkpoint complete: wrote 6616 buffers (40.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.877 s, sync=0.022 s, total=269.949 s; sync files=14, longest=0.010 s, average=0.002 s; distance=83592 kB, estimate=83592 kB; lsn=0/A993A450, redo lsn=0/A62B02D0
+2026-05-20 09:14:31.125 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:19:01.136 WAT [20312] LOG:  checkpoint complete: wrote 6761 buffers (41.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.937 s, sync=0.015 s, total=270.011 s; sync files=8, longest=0.009 s, average=0.002 s; distance=85516 kB, estimate=85516 kB; lsn=0/AEE10660, redo lsn=0/AB6336B8
+2026-05-20 09:24:31.155 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:29:01.156 WAT [20312] LOG:  checkpoint complete: wrote 6931 buffers (42.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.920 s, sync=0.025 s, total=270.002 s; sync files=17, longest=0.008 s, average=0.002 s; distance=87570 kB, estimate=87570 kB; lsn=0/B44CD758, redo lsn=0/B0BB7F70
+2026-05-20 09:34:31.172 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:39:01.122 WAT [20312] LOG:  checkpoint complete: wrote 7078 buffers (43.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=269.866 s, sync=0.018 s, total=269.951 s; sync files=8, longest=0.012 s, average=0.003 s; distance=89508 kB, estimate=89508 kB; lsn=0/B9D899D0, redo lsn=0/B6321288
+2026-05-20 09:44:31.140 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:49:01.140 WAT [20312] LOG:  checkpoint complete: wrote 7243 buffers (44.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 5 recycled; write=269.910 s, sync=0.033 s, total=270.001 s; sync files=14, longest=0.012 s, average=0.003 s; distance=91559 kB, estimate=91559 kB; lsn=0/BF85E928, redo lsn=0/BBC8B1E8
+2026-05-20 09:54:31.144 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 09:59:01.118 WAT [20312] LOG:  checkpoint complete: wrote 7422 buffers (45.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=269.850 s, sync=0.052 s, total=269.975 s; sync files=22, longest=0.034 s, average=0.003 s; distance=93750 kB, estimate=93750 kB; lsn=0/C5516EE8, redo lsn=0/C1818CC8
+2026-05-20 10:04:31.135 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 10:09:01.092 WAT [20312] LOG:  checkpoint complete: wrote 7560 buffers (46.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=269.882 s, sync=0.020 s, total=269.957 s; sync files=9, longest=0.012 s, average=0.003 s; distance=95615 kB, estimate=95615 kB; lsn=0/CB3CADF8, redo lsn=0/C7578B50
+2026-05-20 10:14:31.109 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 10:19:01.093 WAT [20312] LOG:  checkpoint complete: wrote 7722 buffers (47.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=269.921 s, sync=0.010 s, total=269.985 s; sync files=8, longest=0.004 s, average=0.002 s; distance=97691 kB, estimate=97691 kB; lsn=0/D148EDE0, redo lsn=0/CD4DF7C8
+2026-05-20 10:24:31.119 WAT [20312] LOG:  checkpoint starting: time
+2026-05-20 10:29:01.111 WAT [20312] LOG:  checkpoint complete: wrote 7891 buffers (48.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=269.909 s, sync=0.023 s, total=269.993 s; sync files=12, longest=0.009 s, average=0.002 s; distance=99793 kB, estimate=99793 kB; lsn=0/D775C548, redo lsn=0/D3653D30

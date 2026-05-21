@@ -1,0 +1,19 @@
+﻿prisma/seed.ts(39,13): error TS2322: Type '{ name: string; }' is not assignable to type 'PlanWhereUniqueInput'.
+  Type '{ name: string; }' is not assignable to type '{ id: string; } & { id?: string | undefined; AND?: PlanWhereInput | PlanWhereInput[] | undefined; OR?: PlanWhereInput[] | undefined; ... 12 more ...; renewalRequests?: RenewalRequestListRelationFilter | undefined; }'.
+    Property 'id' is missing in type '{ name: string; }' but required in type '{ id: string; }'.
+prisma/seed.ts(43,26): error TS2345: Argument of type '{ id: string; name: string; isActive: boolean; createdAt: Date; updatedAt: Date; description: string | null; price: number; durationDays: number; maxStudents: number | null; maxUsers: number | null; features: string | null; }' is not assignable to parameter of type 'never'.
+prisma/seed.ts(55,46): error TS2339: Property 'name' does not exist on type 'never'.
+prisma/seed.ts(57,13): error TS2322: Type '{ name: string; }' is not assignable to type 'SchoolWhereUniqueInput'.
+  Type '{ name: string; }' is not assignable to type '{ id: string; domain: string; } & { id?: string | undefined; domain?: string | undefined; AND?: SchoolWhereInput | SchoolWhereInput[] | undefined; ... 26 more ...; auditLogs?: AuditLogListRelationFilter | undefined; }'.
+    Type '{ name: string; }' is missing the following properties from type '{ id: string; domain: string; }': id, domain
+prisma/seed.ts(69,31): error TS2339: Property 'id' does not exist on type 'never'.
+src/auth/auth.service.ts(48,7): error TS2322: Type 'Date' is not assignable to type 'null'.
+src/dashboard/dashboard.service.ts(138,20): error TS2345: Argument of type '{ month: string; revenue: number; }' is not assignable to parameter of type 'never'.
+src/dashboard/dashboard.service.ts(169,20): error TS2345: Argument of type '{ month: string; schools: number; }' is not assignable to parameter of type 'never'.
+src/export/export.service.ts(46,21): error TS2351: This expression is not constructable.
+  Type '{ default: PDFDocument; version: number; compress: boolean; info: DocumentInfo; options: PDFDocumentOptions; page: PDFPage; x: number; ... 131 more ...; endOutline(): void; }' has no construct signatures.
+src/plans/plans.service.ts(35,22): error TS2339: Property 'log' does not exist on type 'AuditService'.
+src/plans/plans.service.ts(58,22): error TS2339: Property 'log' does not exist on type 'AuditService'.
+src/plans/plans.service.ts(75,22): error TS2339: Property 'log' does not exist on type 'AuditService'.
+src/subscriptions/subscriptions.module.ts(2,32): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.
+src/subscriptions/tasks.service.ts(2,38): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.

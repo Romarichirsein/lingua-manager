@@ -1,0 +1,27 @@
+[96msrc/support/support.service.ts[0m:[93m633[0m:[93m7[0m - [91merror[0m[90m TS2347: [0mUntyped function calls may not accept type arguments.
+
+[7m633[0m       last30Days.reduce<Record<string, number>>((accumulator, ticket: any) => {
+[7m   [0m [91m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m634[0m         const category = ticket.category || 'AUTRE';
+[7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m...[0m 
+[7m636[0m         return accumulator;
+[7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m637[0m       }, {}),
+[7m   [0m [91m~~~~~~~~~~~~[0m
+[96msrc/support/support.service.ts[0m:[93m640[0m:[93m30[0m - [91merror[0m[90m TS18046: [0m'right.count' is of type 'unknown'.
+
+[7m640[0m       .sort((left, right) => right.count - left.count);
+[7m   [0m [91m                             ~~~~~~~~~~~[0m
+[96msrc/support/support.service.ts[0m:[93m640[0m:[93m44[0m - [91merror[0m[90m TS18046: [0m'left.count' is of type 'unknown'.
+
+[7m640[0m       .sort((left, right) => right.count - left.count);
+[7m   [0m [91m                                           ~~~~~~~~~~[0m
+
+npm error Lifecycle script `start` failed with error:
+npm error code 1
+npm error path C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error workspace api@0.0.1
+npm error location C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c nest start

@@ -1,0 +1,77 @@
+{
+  "brand_logo": {
+    "key": "brand_logo",
+    "value": "https://lingua-manager.com/logo.png",
+    "description": "URL du logo de la plateforme"
+  },
+  "brand_favicon": {
+    "key": "brand_favicon",
+    "value": "https://lingua-manager.com/favicon.ico",
+    "description": "URL du favicon"
+  },
+  "brand_name": {
+    "key": "brand_name",
+    "value": "LinguaManager",
+    "description": "Nom commercial de la plateforme"
+  },
+  "brand_primary_color": {
+    "key": "brand_primary_color",
+    "value": "#1e40af",
+    "description": "Couleur primaire de la plateforme"
+  },
+  "platform_name": {
+    "key": "platform_name",
+    "value": "LinguaManager",
+    "description": "Nom de la plateforme"
+  },
+  "support_email": {
+    "key": "support_email",
+    "value": "support@linguamanager.cm",
+    "description": "Email principal de support"
+  },
+  "smtp_host": {
+    "key": "smtp_host",
+    "value": "localhost",
+    "description": "Host SMTP pour les emails"
+  },
+  "smtp_port": {
+    "key": "smtp_port",
+    "value": "587",
+    "description": "Port SMTP"
+  },
+  "whatsapp_api_key": {
+    "key": "whatsapp_api_key",
+    "value": "",
+    "description": "Clé API Meta pour WhatsApp"
+  },
+  "whatsapp_instance_id": {
+    "key": "whatsapp_instance_id",
+    "value": "",
+    "description": "ID de l'instance WhatsApp"
+  },
+  "security_2fa_enforced": {
+    "key": "security_2fa_enforced",
+    "value": "false",
+    "description": "2FA forcee globalement"
+  },
+  "max_login_attempts": {
+    "key": "max_login_attempts",
+    "value": "5",
+    "description": "Nombre maximum de tentatives de connexion"
+  },
+  "super_admin_permissions_registry": {
+    "key": "super_admin_permissions_registry",
+    "value": "{}",
+    "description": "Registre des permissions super admin"
+  },
+  "system:health:history": {
+    "key": "system:health:history",
+    "value": "[{\"id\":\"1301f112-5016-4e4a-8958-04c26cce0cb0\",\"timestamp\":\"2026-03-16T21:50:00.804Z\",\"health\":{\"timestamp\":\"2026-03-16T21:50:00.006Z\",\"status\":\"DEGRADED\",\"database\":\"UP\",\"redis\":\"DOWN\",\"storage\":\"UP\",\"email\":\"DOWN\",\"queues\":\"DISABLED\",\"uptime\":640.6558977,\"memoryPercent\":1,\"loadAverage1m\":0,\"storageProvider\":\"local\",\"storageDetails\":\"C:\\\\Users\\\\COMPUTER STORES\\\\Downloads\\\\projets ia\\\\Sass ia\\\\Lingua manager\\\\apps\\\\api\\\\backups\"},\"metrics\":{\"cpu\":{\"usage\":{\"user\":3500000,\"system\":1937000},\"loadAverage\":[0,0,0]},\"memory\":{\"heapUsed\":51,\"heapTotal\":63,\"rss\":110,\"systemTotalMb\":16205,\"rssPercent\":1},\"uptime\":641.4536701,\"counts\":{\"schools\":4,\"users\":5,\"students\":0},\"backup\":{\"lastStatus\":\"UNKNOWN\",\"lastRun\":null},\"reminders\":{\"lastRun\":null},\"subscriptions\":{\"lastRun\":null},\"monthlyReports\":{\"lastRun\":null},\"healthHistory\":{\"count\":0,\"latest\":null}}}]",
+    "description": "System health history"
+  },
+  "system:health:last-alert": {
+    "key": "system:health:last-alert",
+    "value": "{\"signature\":\"{\\\"database\\\":\\\"UP\\\",\\\"redis\\\":\\\"DOWN\\\",\\\"storage\\\":\\\"UP\\\",\\\"email\\\":\\\"DOWN\\\",\\\"queues\\\":\\\"DISABLED\\\"}\",\"sentAt\":\"2026-03-16T21:50:00.854Z\"}",
+    "description": "Last system health alert"
+  }
+}

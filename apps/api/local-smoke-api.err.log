@@ -1,0 +1,204 @@
+(node:20916) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:12868) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 12868  - [39m16/03/2026 22:20:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.impersonationSession.findMany()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\tasks\tasks.service.js:479:72
+
+  476 async handleImpersonationCleanup() {
+  477     this.logger.debug('Checking for expired impersonation sessions...');
+  478     const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+→ 479     const expiredSessions = await this.prisma.impersonationSession.findMany(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async TasksService.handleImpersonationCleanup [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:479:33[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'ImpersonationSession'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:20:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.user.count()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\monitoring\monitoring.service.js:166:30
+
+  163 const totalSystemMemory = Math.max(1, os.totalmem());
+  164 const [schools, users, students, backupStatus, lastBackupRun, lastReminderRun, lastSubscriptionRun, lastMonthlyReports, healthHistory,] = await Promise.all([
+  165     this.prisma.school.count({ where: { isDeleted: false } }),
+→ 166     this.prisma.user.count(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async Promise.all (index 1)
+    at async MonitoringService.getMetrics [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\monitoring\monitoring.service.js:164:147[90m)[39m
+    at async TasksService.handleSystemHealthMonitoring [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:447:25[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:25:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.impersonationSession.findMany()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\tasks\tasks.service.js:479:72
+
+  476 async handleImpersonationCleanup() {
+  477     this.logger.debug('Checking for expired impersonation sessions...');
+  478     const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+→ 479     const expiredSessions = await this.prisma.impersonationSession.findMany(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async TasksService.handleImpersonationCleanup [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:479:33[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'ImpersonationSession'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:25:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.user.count()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\monitoring\monitoring.service.js:166:30
+
+  163 const totalSystemMemory = Math.max(1, os.totalmem());
+  164 const [schools, users, students, backupStatus, lastBackupRun, lastReminderRun, lastSubscriptionRun, lastMonthlyReports, healthHistory,] = await Promise.all([
+  165     this.prisma.school.count({ where: { isDeleted: false } }),
+→ 166     this.prisma.user.count(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async Promise.all (index 1)
+    at async MonitoringService.getMetrics [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\monitoring\monitoring.service.js:164:147[90m)[39m
+    at async TasksService.handleSystemHealthMonitoring [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:447:25[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:30:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.impersonationSession.findMany()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\tasks\tasks.service.js:479:72
+
+  476 async handleImpersonationCleanup() {
+  477     this.logger.debug('Checking for expired impersonation sessions...');
+  478     const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+→ 479     const expiredSessions = await this.prisma.impersonationSession.findMany(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async TasksService.handleImpersonationCleanup [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:479:33[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'ImpersonationSession'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:30:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.student.count()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\monitoring\monitoring.service.js:167:33
+
+  164 const [schools, users, students, backupStatus, lastBackupRun, lastReminderRun, lastSubscriptionRun, lastMonthlyReports, healthHistory,] = await Promise.all([
+  165     this.prisma.school.count({ where: { isDeleted: false } }),
+  166     this.prisma.user.count({ where: { isActive: true } }),
+→ 167     this.prisma.student.count(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async Promise.all (index 2)
+    at async MonitoringService.getMetrics [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\monitoring\monitoring.service.js:164:147[90m)[39m
+    at async TasksService.handleSystemHealthMonitoring [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:447:25[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'Student'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:35:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.impersonationSession.findMany()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\tasks\tasks.service.js:479:72
+
+  476 async handleImpersonationCleanup() {
+  477     this.logger.debug('Checking for expired impersonation sessions...');
+  478     const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+→ 479     const expiredSessions = await this.prisma.impersonationSession.findMany(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async TasksService.handleImpersonationCleanup [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:479:33[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'ImpersonationSession'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
+[31m[Nest] 12868  - [39m16/03/2026 22:35:00 [31m  ERROR[39m [38;5;3m[Scheduler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.student.count()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\monitoring\monitoring.service.js:167:33
+
+  164 const [schools, users, students, backupStatus, lastBackupRun, lastReminderRun, lastSubscriptionRun, lastMonthlyReports, healthHistory,] = await Promise.all([
+  165     this.prisma.school.count({ where: { isDeleted: false } }),
+  166     this.prisma.user.count({ where: { isActive: true } }),
+→ 167     this.prisma.student.count(
+Can't reach database server at `127.0.0.1:55432`
+
+Please make sure your database server is running at `127.0.0.1:55432`.
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async Promise.all (index 2)
+    at async MonitoringService.getMetrics [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\monitoring\monitoring.service.js:164:147[90m)[39m
+    at async TasksService.handleSystemHealthMonitoring [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\tasks\tasks.service.js:447:25[90m)[39m
+    at async CronJob.<anonymous> (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\schedule[24m\dist\schedule.explorer.js:119:17) {
+  code: [32m'P1001'[39m,
+  meta: {
+    modelName: [32m'Student'[39m,
+    database_location: [32m'127.0.0.1:55432'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}

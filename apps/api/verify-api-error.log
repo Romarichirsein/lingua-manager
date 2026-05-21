@@ -1,0 +1,33 @@
+(node:23672) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:23672) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+[31m[Nest] 23672  - [39m13/03/2026 05:19:40 [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.user.findUnique()` invocation in
+C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\dist\src\auth\auth.service.js:60:45
+
+  57 }
+  58 async validateUser(email, pass, context) {
+  59     const normalizedEmail = String(email || '').trim().toLowerCase();
+→ 60     const user = await this.prisma.user.findUnique(
+
+    at ei.handleRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6593)
+    at ei.request (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:121:6300)
+    at async a (C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@prisma\client[24m\runtime\library.js:130:9551)
+    at async AuthService.validateUser [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\auth\auth.service.js:60:22[90m)[39m
+    at async AuthController.login [90m(C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\apps\api\[39mdist\src\auth\auth.controller.js:26:22[90m)[39m
+    at async C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\router\router-execution-context.js:46:28
+    at async C:\Users\COMPUTER STORES\Downloads\projets ia\Sass ia\Lingua manager\node_modules\[4m@nestjs\core[24m\router\router-proxy.js:9:17 {
+  code: [32m'EACCES'[39m,
+  meta: {
+    modelName: [32m'User'[39m
+  },
+  clientVersion: [32m'6.19.2'[39m
+}
